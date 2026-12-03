@@ -1,0 +1,10 @@
+# build outputs
+.build/
+index.html
+index.data
+assets/runework/
+# the originals the shipped assets/ are packed from (tools/pack_assets.py)
+assets_src/
+__pycache__/
+*.pyc
+.DS_Store

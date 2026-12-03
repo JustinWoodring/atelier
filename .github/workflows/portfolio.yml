@@ -1,0 +1,60 @@
+name: Check and package the Atelier
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  text:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install -r tools/requirements-publishing.txt PyYAML==6.0.2
+          python tools/publish_portfolio.py --text-only --output .build/portfolio
+          python tools/check_portfolio.py .build/portfolio
+
+  release-preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: JustinWoodring/dessendre
+          ref: 4a3a6924b5a78991f42d11b31dddd7bbe50f50d0
+          path: .engine/dessendre
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Build and verify the site root
+        env:
+          DESSENDRE: ${{ github.workspace }}/.engine/dessendre
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang fonts-liberation
+          python -m pip install -r tools/requirements-publishing.txt -r "$DESSENDRE/tools/requirements.txt" numpy pillow pymupdf
+          git clone --depth 1 --branch 6.0.13 https://github.com/emscripten-core/emsdk.git "$RUNNER_TEMP/emsdk"
+          "$RUNNER_TEMP/emsdk/emsdk" install 6.0.13
+          "$RUNNER_TEMP/emsdk/emsdk" activate 6.0.13
+          source "$RUNNER_TEMP/emsdk/emsdk_env.sh"
+          ./build.sh
+          ./lint.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atelier-site
+          path: .build/site/
+          include-hidden-files: true
+          if-no-files-found: error

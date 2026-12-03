@@ -1,0 +1,55 @@
+# The Atelier
+
+[![Atelier CI](https://github.com/JustinWoodring/atelier/actions/workflows/portfolio.yml/badge.svg?branch=main)](https://github.com/JustinWoodring/atelier/actions/workflows/portfolio.yml) · [Website](https://justinwoodring.com) · [Engineering guide](docs/ENGINEERING.md)
+
+**The Atelier is my personal website and portfolio, built as a place you can walk through.** I’m Justin Woodring. My projects, research, and writing live here as ordinary web pages and as objects in a Belle Époque house. You can read an article directly, or find it on a shelf, at a workbench, or under a lamp.
+
+The 3D house is built with [Dessendre](https://github.com/JustinWoodring/dessendre), a separate C++23/WebGL2 engine. The Atelier is both a site in its own right and a proof of concept for using Dessendre to build something larger than the engine’s starter room.
+
+![The Atelier entrance card over a snowy camp and lamplit terrace](docs/screenshots/entry.webp)
+
+## Two ways in
+
+- **Read the site.** The text portfolio includes projects, essays, research, and my résumé. It works without JavaScript or WebGL and has normal, shareable URLs.
+- **Enter the camp.** Start by the bonfire, explore the house, and stop wherever something catches your eye. The Slatron workbench, for example, turns [a systems article](content/journals/blog/introducing_slatron.md) into an interactive exhibit. If 3D cannot load, the landing card still links to the text site.
+
+| If you go exploring | What to try |
+| --- | --- |
+| **Camp** | Brew coffee with the Belgian balance siphon, open a field notebook, or try Lua in the Rune Journal. |
+| **Foyer** | Play the piano, light a candle, or talk to the Curator at his desk. |
+| **Salon d’honneur** | Look through degrees, a patent, research posters, and the résumé. |
+| **Atelier** | Visit the Slatron workbench or explore the Qubit Simulator orrery. |
+| **Library** | Open the Journal at the reading stand or pick a book from the shelves. |
+
+Use **WASD** or the arrow keys to walk, click the view to look with the mouse (or use **Q/F** and **Page Up/Down**), and press **E** to interact. **R** opens Rooms & Settings, **C** calls the Curator, **N** opens the Rune Journal, and **Esc** goes back or releases mouse look. On touch, drag the movement pad to walk and the scene to look.
+
+Curator voice and lo-fi are on by default, but you can turn either off before entering. Voice runs locally and may download about **1.6 GB** on a WebGPU device; subtitles and the text-based clerk don’t need it. Lite mode and reduced-motion support are also available.
+
+![The foyer’s gilt walls and checker-marble floor frame the library arch](docs/screenshots/foyer.webp)
+
+The Camp and the Manor of *Clair Obscur: Expedition 33* inspired the setting. See the [design brief](CONCEPT.md) for how that idea became a portfolio.
+
+## Run the site locally
+
+Download `atelier-site` from a successful [GitHub Actions run](https://github.com/JustinWoodring/atelier/actions/workflows/portfolio.yml) to try the combined site without compiling. Unpack it and serve its root over HTTP.
+
+To build from source, install **Emscripten**, **Clang** with C++23 support, and **Python 3.11+**. On Linux, install Liberation Serif for document generation. From the Atelier checkout, point `DESSENDRE` at a separate engine checkout (see [the CI workflow](.github/workflows/portfolio.yml) for the tested commit):
+
+```bash
+export DESSENDRE=/path/to/dessendre
+python3 -m pip install -r "$DESSENDRE/tools/requirements.txt" -r tools/requirements-publishing.txt numpy pillow pymupdf
+./build.sh
+python3 -m http.server 8099 --directory .build/site
+```
+
+Open [localhost:8099](http://localhost:8099) for the house or [localhost:8099/portfolio/](http://localhost:8099/portfolio/) for the text entrance. Both come from this checkout; neither requires the old Zola site. The CI artifact is a preview, not a production deployment.
+
+## Use the Atelier as a reference
+
+The [engineering guide](docs/ENGINEERING.md) follows a piece of content from Markdown to the browser and the world, shows how the Slatron exhibit is wired, and covers scene authoring, asset packing, and publication. Start there if you want to understand this project. If you want to **build your own world**, start with [Dessendre’s Parlour template and quickstart](https://github.com/JustinWoodring/dessendre#build-your-first-room), not a copy of this portfolio.
+
+For an Atelier-specific bug, use [Atelier issues](https://github.com/JustinWoodring/atelier/issues). If it also happens in the Parlour or another world, report it to [Dessendre](https://github.com/JustinWoodring/dessendre/issues) with a small reproduction.
+
+## License and credits
+
+Atelier’s original software and associated documentation are [MIT-licensed](LICENSE). Portfolio essays, research, publications, and personal materials are not covered by the software license. Third-party assets retain their own terms; see the [asset credits](assets/SOURCES.md) and the [Lua license](vendor/LUA-LICENSE). Recorded footfalls are CC0: [Fantozzi / qubodup](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) and [TinyWorlds](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud).

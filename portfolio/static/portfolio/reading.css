@@ -1,0 +1,32 @@
+:root { color-scheme: light dark; --paper: #f8f3eb; --ink: #2a211a; --muted: #5f5042; --link: #793821; --rule: #c8b397; }
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #1c1815; --ink: #eee5d8; --muted: #cdbfae; --link: #f1ab89; --rule: #786651; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.125rem/1.65 Georgia, serif; overflow-wrap: anywhere; }
+.site-header, main, footer { width: min(44rem, 100% - 2.5rem); margin-inline: auto; }
+.site-header { display: grid; gap: .4rem; border-bottom: 1px solid var(--rule); padding-block: 1.4rem 1rem; }
+.site-header, footer, .byline, .skip { font-family: system-ui, sans-serif; }
+.site-header nav { display: flex; flex-wrap: wrap; column-gap: 1.2rem; row-gap: .35rem; font-size: 1rem; }
+.site-header nav a { display: inline-block; padding-block: .25rem; }
+.site-name { font-size: 1.1rem; font-weight: 650; }
+main { padding-block: clamp(1.5rem, 6vw, 3rem) 2.4rem; min-height: 60vh; }
+h1, h2, h3, h4 { line-height: 1.2; font-weight: 600; }
+h1 { margin: 0 0 1rem; font-size: clamp(2rem, 6vw, 3.1rem); }
+h2 { margin: 2rem 0 .6rem; }
+p, ul, ol { margin-block: .8rem; }
+li + li { margin-top: .3rem; }
+a { color: var(--link); text-decoration-thickness: .065em; text-underline-offset: .16em; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.byline, footer { font-size: .925rem; color: var(--muted); }
+.lede { max-width: 52ch; font-size: 1.22rem; color: var(--muted); }
+.reading-list { padding: 0; list-style: none; }
+.reading-list li, .exhibit { padding: .85rem 0; border-top: 1px solid var(--rule); }
+.reading-list p { margin: .25rem 0 0; }
+img { display: block; max-width: 100%; height: auto; }
+pre { overflow-x: auto; white-space: pre; border: 1px solid var(--rule); padding: .75rem; }
+code { font-size: .91em; }
+blockquote { margin-inline: 0; padding-inline-start: 1rem; border-inline-start: .2rem solid var(--rule); }
+footer { border-top: 1px solid var(--rule); padding-block: 1rem 2rem; }
+.skip { position: absolute; left: 1rem; top: -6rem; padding: .5rem; background: var(--paper); }
+.skip:focus { top: 1rem; z-index: 1; }

@@ -1,0 +1,62 @@
+{
+ "documents": [
+  {
+   "id": "bs",
+   "kind": "degree",
+   "title": "Bachelor of Science",
+   "image": "docs/bs.png",
+   "plate": "bs"
+  },
+  {
+   "id": "ms",
+   "kind": "degree",
+   "title": "Master of Science",
+   "image": "docs/ms.png",
+   "plate": "ms"
+  },
+  {
+   "id": "phd",
+   "kind": "degree",
+   "title": "Doctoral Candidate",
+   "image": "docs/phd.png",
+   "plate": "phd"
+  },
+  {
+   "id": "quantumbr",
+   "kind": "charter",
+   "title": "quantumBR",
+   "image": "docs/quantumbr.png",
+   "plate": "quantumbr"
+  },
+  {
+   "id": "privacify",
+   "kind": "publication",
+   "title": "Privacify",
+   "plate": "privacify",
+   "link": "https://doi.org/10.1016/j.cose.2024.103997"
+  },
+  {
+   "id": "roomie3",
+   "kind": "publication",
+   "title": "ROOMIE-3",
+   "plate": "roomie3",
+   "link": "https://doi.org/10.1119/5.0105418"
+  },
+  {
+   "id": "qattack",
+   "kind": "poster",
+   "title": "QATT&CK",
+   "image": "docs/qattack_poster.png",
+   "plate": "qattack",
+   "link": "/research/qattack-poster/QATTACK_Poster.pdf"
+  },
+  {
+   "id": "cv",
+   "kind": "cv",
+   "title": "Curriculum Vitae",
+   "image": "docs/cv.png",
+   "plate": "cv",
+   "link": "/resume.pdf"
+  }
+ ]
+}

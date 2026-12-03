@@ -1,0 +1,68 @@
+id: atelier
+loading:
+  entry: false  # Render the camp behind the landing card before the visit starts.
+  campModels: [belgian_balance_siphon, dead_tree_trunk_02, vintage_oil_lamp, wine_barrel_01, wooden_lantern_01]
+  direct:
+    # assets/docs images are also native frame textures; keep those in the boot pack.
+    - assets/runework/*
+    - content/journals/*.gif
+    - content/journals/*.jpg
+    - content/journals/*.jpeg
+    - content/journals/*.png
+    - content/journals/*.pdf
+    - content/journals/*.webp
+navigation:
+  notebook: rune-journal
+  # Arrivals: [zone key, x, z, yaw, pitch]; native runtime checks collision and zone membership.
+  rooms:
+    - { label: Camp, pose: [camp, 0.20, 17.20, 3.4, 0] }
+    - { label: Foyer, pose: [foyer, -0.68, 1.27, 0, 0] }
+    - { label: Salon d’honneur, pose: [salon, -5.45, -1.62, -75, 0] }
+    - { label: Atelier, pose: [atelier, 6.82, 0.94, 180, -27] }
+    - { label: Library, pose: [library, 0, -4.25, 0, 0] }
+  exhibits:
+    blog/introducing_slatron: [atelier, 6.82, 0.94, 180, -27]
+guide:
+  name: The Curator
+  clerk: The Clerk
+  visitor: Visitor
+  ask: Ask the Curator…
+  endName: Justin Woodring
+  returnLabel: Return to the fire
+voice:
+  enabledByDefault: true
+  tts: >-
+    Perform TTS in British English using a male voice. The speaker is a native Frenchman speaking English
+    with a natural French accent. Read the supplied English aloud as written; do not translate it.
+audio:
+  lofiByDefault: true
+  default: foyer
+  spatial:
+    campfire:
+      position: [-1.6, 0.25, 13.0]
+      doorway: [0.0, 3.25]
+      outdoors: camp
+      entry: foyer
+      reach: 5.8
+      carry: 4.0
+    piano:
+      position: [2.60, 1.02, -2.66]
+      room: foyer
+      adjacent: { salon: 0.44, library: 0.46, atelier: 0.36, camp: 0.12 }
+      reach: 4.4
+      decay: 0.78
+  steps:
+    stone:  { clips: 3, lowpass: 3300, gain: 0.49 }
+    marble: { bank: stone, clips: 3, lowpass: 4400, gain: 0.51 }
+    wood:   { clips: 3, lowpass: 2850, gain: 0.53 }
+    carpet: { bank: wood, clips: 3, lowpass: 750, gain: 0.46 }
+    soil:   { clips: 1, lowpass: 2000, gain: 0.74 }
+    grass:  { clips: 3, lowpass: 2650, gain: 0.71 }
+    leaves: { clips: 2, lowpass: 2700, gain: 0.46 }
+  beds:
+    camp:    { wind: 1, fire: 0, clock: 0, insects: 0.8, room: 0.1, bright: 1 }
+    terrace: { wind: 0.7, fire: 0, clock: 0, insects: 0.35, room: 0.25, bright: 0.4 }
+    foyer:   { wind: 0.1, fire: 0.42, clock: 0.78, insects: 0, room: 0.58, bright: 0.24 }
+    salon:   { wind: 0.06, fire: 0.08, clock: 0.55, insects: 0, room: 0.72, bright: 0.08 }
+    atelier: { wind: 0.12, fire: 0.03, clock: 0, insects: 0, room: 0.58, bright: 0.08 }
+    library: { wind: 0.035, fire: 0.035, clock: 0.66, insects: 0, room: 0.66, bright: 0.08 }

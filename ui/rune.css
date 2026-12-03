@@ -1,0 +1,54 @@
+/* A camp notebook, not the Library's reading archive. */
+#rune-journal {
+  width:min(890px,calc(100% - 28px)); max-width:none; max-height:calc(100% - 28px);
+  margin:auto; padding:12px 14px 14px; color:#30232a;
+  border:1px solid #977849; border-radius:6px 10px 10px 6px;
+  background:linear-gradient(104deg,#2e1920,#4d2527 48%,#291820 52%,#3d2126);
+  box-shadow:0 26px 80px #000b,inset 0 0 0 4px #26161b,inset 0 0 0 5px #795744;
+  font:17px/1.35 "IM Fell English", Georgia, serif;
+}
+#rune-journal::backdrop { background:#100d1bb0; backdrop-filter:blur(5px); }
+.rune-notes a{color:#66392f;text-underline-offset:.18em;}
+.rune-notes summary{cursor:pointer;}
+.rune-findings{margin:8px 0;padding-left:22px;}
+.rune-findings li+li{margin-top:5px;}
+.rune-findings p{margin:3px 0;}
+.rune-spread { display:grid; grid-template-columns:1fr 1fr; gap:4px; }
+.rune-page {
+  display:flex; flex-direction:column; min-width:0; gap:12px; padding:clamp(18px,3.3vw,34px);
+  background:#e9dcbd; box-shadow:inset 0 0 35px #6c492330,0 4px #b2a07c,0 7px #e3d3b1;
+}
+.rune-script { background:linear-gradient(90deg,#eadcbd 85%,#c9b188); }
+.rune-results { background:linear-gradient(90deg,#ceb68e,#eddfc0 11%); }
+.rune-page header { position:relative; padding-bottom:12px; border-bottom:1px solid #a28b64; }
+.rune-script header{display:flex;align-items:center;gap:8px;}
+.rune-script header button{margin-left:auto;}
+.rune-seal{flex:none;color:#8b5f34;width:32px;height:32px;}
+.rune-kicker { font:600 10px/1.5 "Cinzel", Georgia,serif; color:#6a4a38; letter-spacing:.15em; }
+.rune-page h2,.rune-page h3 { font:600 clamp(18px,3vw,27px)/1.25 "Cinzel", Georgia,serif; margin:4px 0; }
+#rune-code,.rune-log {
+  display:block; width:100%; min-width:0; min-height:190px; height:min(33vh,245px);
+  padding:11px; color:#36252a; border:1px solid #a78f65; border-radius:2px;
+  font:13px/1.55 ui-monospace,monospace; background:#fff8e04d;
+}
+#rune-code { resize:vertical; }
+#rune-code::placeholder { color:#6b5848; }
+.rune-log { overflow:auto; flex:1; max-height:320px; }
+.rune-log pre { font:inherit; white-space:pre-wrap; overflow-wrap:anywhere; padding:5px 0; }
+.rune-log pre + pre { border-top:1px solid #98724b55; }
+.rune-log .rune-error { color:#892729; }
+.rune-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.rune-status{font-size:13px;color:#634737;}
+.rune-status:empty{margin-top:-12px;}
+#rune-journal button {
+  border:1px solid #947954; border-radius:2px; padding:7px 10px; color:#463137; background:#f1e5ca;
+  font:600 11px "Cinzel",Georgia,serif; cursor:pointer;
+}
+#rune-journal .rune-run { color:#f7e4bb; background:#51282a; border-color:#51282a; }
+#rune-journal button:disabled { opacity:.6; cursor:default; }
+#rune-journal :focus-visible { outline:2px solid #8d532b; outline-offset:2px; }
+@media(max-width:650px) {
+  .rune-spread { grid-template-columns:1fr; gap:11px; }
+  .rune-script,.rune-results { background:#eddfc0; }
+  #rune-code,.rune-log { height:132px; min-height:112px; }
+}

@@ -1,0 +1,139 @@
+{
+  "works": [
+    {
+      "id": "bocklin_isle_of_the_dead",
+      "title": "Isle of the Dead (Die Toteninsel, first version)",
+      "artist": "Arnold Böcklin",
+      "year": 1880,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Arnold_Böcklin_-_Die_Toteninsel_I_(Basel,_Kunstmuseum).jpg",
+      "license": "Public domain",
+      "credit": "Kunstmuseum Basel, via Wikimedia Commons"
+    },
+    {
+      "id": "friedrich_sea_of_ice",
+      "title": "The Sea of Ice (Das Eismeer)",
+      "artist": "Caspar David Friedrich",
+      "year": 1824,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Das_Eismeer_-_Hamburger_Kunsthalle.jpg",
+      "license": "Public domain",
+      "credit": "Hamburger Kunsthalle, via Wikimedia Commons"
+    },
+    {
+      "id": "friedrich_wanderer",
+      "title": "Wanderer above the Sea of Fog",
+      "artist": "Caspar David Friedrich",
+      "year": 1818,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Wanderer_above_the_Sea_of_Fog.jpeg",
+      "license": "Public domain",
+      "credit": "Hamburger Kunsthalle, via Wikimedia Commons"
+    },
+    {
+      "id": "wright_orrery",
+      "title": "A Philosopher Lecturing on the Orrery",
+      "artist": "Joseph Wright of Derby",
+      "year": 1766,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Wright_of_Derby,_The_Orrery.jpg",
+      "license": "Public domain",
+      "credit": "Derby Museum and Art Gallery, via Wikimedia Commons"
+    },
+    {
+      "id": "sargent_madame_x",
+      "title": "Madame X (Madame Pierre Gautreau)",
+      "artist": "John Singer Sargent",
+      "year": 1884,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Madame_X_(Madame_Pierre_Gautreau),_John_Singer_Sargent,_1884_(unfree_frame_crop).jpg",
+      "license": "Public domain",
+      "credit": "The Metropolitan Museum of Art, New York, via Wikimedia Commons"
+    },
+    {
+      "id": "rembrandt_aristotle",
+      "title": "Aristotle with a Bust of Homer",
+      "artist": "Rembrandt van Rijn",
+      "year": 1653,
+      "source_url": "https://www.metmuseum.org/art/collection/search/437394",
+      "license": "CC0",
+      "credit": "The Metropolitan Museum of Art, New York"
+    },
+    {
+      "id": "sargent_carolus",
+      "title": "Carolus-Duran",
+      "artist": "John Singer Sargent",
+      "year": 1879,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Portrait_of_Carolus-Duran.jpg",
+      "license": "Public domain",
+      "credit": "Clark Art Institute, Williamstown, via Wikimedia Commons"
+    },
+    {
+      "id": "boldini_lady",
+      "title": "Marchesa Luisa Casati with a Greyhound",
+      "artist": "Giovanni Boldini",
+      "year": 1908,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Marchesa_Luisa_Casati,_with_a_greyhound,_by_Giovanni_Boldini.jpg",
+      "license": "Public domain",
+      "credit": "Private collection, via Wikimedia Commons"
+    },
+    {
+      "id": "monet_sainte_adresse",
+      "title": "Garden at Sainte-Adresse",
+      "artist": "Claude Monet",
+      "year": 1867,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Garden_at_Sainte-Adresse_MET_DT48.jpg",
+      "license": "CC0",
+      "credit": "The Metropolitan Museum of Art, New York, via Wikimedia Commons"
+    },
+    {
+      "id": "tissot_october",
+      "title": "October",
+      "artist": "James Tissot",
+      "year": 1877,
+      "source_url": "https://commons.wikimedia.org/wiki/File:James_Tissot_-_October.jpg",
+      "license": "Public domain",
+      "credit": "Musée d'Orsay, Paris, via Wikimedia Commons"
+    },
+    {
+      "id": "redon_cyclops",
+      "title": "The Cyclops (Le Cyclope)",
+      "artist": "Odilon Redon",
+      "year": "c. 1914",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Odilon_Redon_-_The_Cyclops,_c._1914.jpg",
+      "license": "Public domain",
+      "credit": "Kröller-Müller Museum, Otterlo, via Wikimedia Commons"
+    },
+    {
+      "id": "whistler_mother",
+      "title": "Arrangement in Grey and Black No. 1 (Whistler's Mother)",
+      "artist": "James Abbott McNeill Whistler",
+      "year": 1871,
+      "source_url": "https://commons.wikimedia.org/wiki/File:James_Abbott_McNeill_Whistler_-_Portrait_of_the_Artist's_Mother_-_Google_Art_Project.jpg",
+      "license": "Public domain",
+      "credit": "Musée d'Orsay, Paris, via Wikimedia Commons"
+    },
+    {
+      "id": "degas_absinthe",
+      "title": "In a Café (L'Absinthe)",
+      "artist": "Edgar Degas",
+      "year": 1876,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Edgar_Degas_-_In_a_Café_-_Google_Art_Project.jpg",
+      "license": "Public domain",
+      "credit": "Musée d'Orsay, Paris, via Wikimedia Commons"
+    },
+    {
+      "id": "wright_air_pump",
+      "title": "An Experiment on a Bird in an Air Pump",
+      "artist": "Joseph Wright of Derby",
+      "year": 1768,
+      "source_url": "https://commons.wikimedia.org/wiki/File:An_Experiment_on_a_Bird_in_an_Air_Pump_by_Joseph_Wright_of_Derby,_1768.jpg",
+      "license": "Public domain",
+      "credit": "The National Gallery, London, via Wikimedia Commons"
+    },
+    {
+      "id": "puvis_or_tapestry",
+      "title": "The Sacred Grove, Beloved of the Arts and the Muses",
+      "artist": "Pierre Puvis de Chavannes",
+      "year": 1884,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Pierre_Puvis_de_Chavannes_-_The_Sacred_Grove,_Beloved_of_the_Arts_and_the_Muses_-_1922.445_-_Art_Institute_of_Chicago.jpg",
+      "license": "Public domain",
+      "credit": "Art Institute of Chicago, via Wikimedia Commons"
+    }
+  ]
+}
