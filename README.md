@@ -4,7 +4,9 @@
 
 **The Atelier is my personal website and portfolio, built as a place you can walk through.** I’m Justin Woodring. My projects, research, and writing live here as ordinary web pages and as objects in a Belle Époque house. You can read an article directly, or find it on a shelf, at a workbench, or under a lamp.
 
-The 3D house is built with [Dessendre](https://github.com/JustinWoodring/dessendre), a separate C++23/WebGL2 engine. The Atelier is both a site in its own right and a proof of concept for using Dessendre to build something larger than the engine’s starter room.
+The web inherited the early 1990s model of linked documents. It’s still a good way to read and share information, but it doesn’t have to be the only way to experience it. **What changes when information has a place?** In the Atelier, a room establishes context before you open a document, objects can sit alongside related work, and a workbench lets you try an idea instead of just reading about it.
+
+The house uses [Dessendre](https://github.com/JustinWoodring/dessendre), a separate C++23/WebGL2 engine. It borrows the first-person language of games, but it’s a website first: you don’t have to walk through the house to follow a link. The 3D world is a proof of concept for representing information spatially alongside flat pages, not replacing them.
 
 ![The Atelier entrance card over a snowy camp and lamplit terrace](docs/screenshots/entry.webp)
 

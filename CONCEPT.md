@@ -6,6 +6,10 @@ This is the original design brief, not the current build manual. See [the README
 and controls, and [the engineering guide](docs/ENGINEERING.md) for the current engine integration and publishing
 workflow. Historical notes about the first build are kept here to explain what changed and why.
 
+The project asks what a website can communicate through place as well as pages. The house uses rooms
+to group work, objects to give it context, and interactions to demonstrate ideas. Ordinary links and
+text pages remain first-class: the spatial version adds another way to understand the work.
+
 ## 1. Premise
 
 Night. A fire on a cliff. Behind it stands a small manor — the keeper's house. The keeper is away on his expedition (he is at his desk, in the real world); **the Curator keeps the house.** He meets you at the fire, shows you in, answers what he can, reads to you when you ask.

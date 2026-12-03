@@ -2,7 +2,9 @@
 
 [Back to the Atelier README](../README.md)
 
-The Atelier is Justin Woodring’s personal site. The same release contains conventional portfolio pages and a first-person interpretation in a house and camp. This guide shows how they fit together so other Dessendre authors can reuse the patterns without copying the portfolio itself. For the design intent, see [the concept brief](../CONCEPT.md); for a new world, start with [the engine’s authoring tutorial](https://github.com/JustinWoodring/dessendre/blob/main/docs/BUILDING_A_WORLD.md).
+The Atelier is Justin Woodring’s personal site and an experiment in representing information spatially. The same release contains conventional portfolio pages and a first-person house and camp. The house can give an article context or turn it into something you can try, while the article keeps its own URL and remains readable without the world.
+
+This guide shows how those two forms fit together so other Dessendre authors can reuse the patterns without copying the portfolio. For the design intent, see [the concept brief](../CONCEPT.md); for a new world, start with [the engine’s authoring tutorial](https://github.com/JustinWoodring/dessendre/blob/main/docs/BUILDING_A_WORLD.md).
 
 ## What belongs where
 
