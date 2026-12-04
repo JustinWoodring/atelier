@@ -1,6 +1,8 @@
 // atelier/world.cpp — the site (ground, roof, terrace, camp, cyclorama), the build entry point and the rig.
 #include "builders.h"
 
+#include <array>
+
 House g_house;
 Content g_content;
 const V3 g_firePos{FIRE.x, FIRE.y + 0.75f, FIRE.z};
@@ -112,12 +114,11 @@ bool atelierWorldInit(const char* assetRoot){
     std::string curator = contentRoot ? std::string(contentRoot) + "/curator.md" : "/curator.md";
     atelierLoadContent(journals.c_str(), honours.c_str(), curator.c_str(), g_content);
     const std::string camp = contentRoot ? std::string(contentRoot) + "/camp" : "/camp";
-    const MdSource notebooks[] = {{"", "notebook", false}};
-    loadMarkdown(camp.c_str(), notebooks, 1, g_content.entries);
-    const std::string exhibits = contentRoot ? std::string(contentRoot)+"/exhibits" : "/exhibits";
-    const MdSource exhibited[] = {{"", "exhibit", false}};
-    loadMarkdown(exhibits.c_str(), exhibited, 1, g_content.entries);
-    theWorld().readEntries.assign(g_content.entries.size(), false);
+    constexpr std::array notebooks{MdSource{"", "notebook", false}};
+    loadMarkdown(camp, notebooks, g_content.entries);
+    const std::string exhibits = contentRoot ? std::string(contentRoot) + "/exhibits" : "/exhibits";
+    constexpr std::array exhibited{MdSource{"", "exhibit", false}};
+    loadMarkdown(exhibits, exhibited, g_content.entries);
     g_plates.clear();
     J atlas; if (jsonParseFile(root + "tex/atlas.json", atlas)){
         if (const J* ps = atlas.find("plates")) for (auto& p : ps->a){
@@ -1059,10 +1060,15 @@ void build_static(MeshBuilder& mb){
     buildCamp(mb);
     buildHoliday(mb);
     // ---------------------------------------------------------------- the rig
-    auto light = [&](V3 pos, V3 colr, float radius, float intensity, bool flicker, bool dyn, int shadow, const char* name, bool directional = false, V3 dir = V3(0,-1,0)){
-        if (theWorld().nlights >= MAX_LIGHTS) return theWorld().nlights - 1;
-        Light& L = theWorld().lights[theWorld().nlights]; L.pos = pos; L.col = colr; L.radius = radius; L.intensity = intensity; L.flicker = flicker; L.dynamic = dyn; L.shadow = shadow; L.name = name; L.sideways = !std::strcmp(name, "hearth"); L.directional = directional; L.dir = dir;
-        return theWorld().nlights++;
+    const auto light = [](V3 position, V3 colour, float radius, float intensity, bool flicker,
+                          bool dynamic, int shadow_slot, const char* name,
+                          bool directional = false, V3 direction = V3{0, -1, 0}) {
+        return dessendre::add_light(theWorld(), Light{
+            .pos = position, .col = colour, .radius = radius, .intensity = intensity,
+            .flicker = flicker, .dynamic = dynamic, .shadow = shadow_slot,
+            .directional = directional, .dir = direction,
+            .sideways = std::string_view{name} == "hearth", .name = name,
+        }).value_or(-1);
     };
     const V3 WARM{1.f, 0.72f, 0.42f}, CANDLE{1.f, 0.80f, 0.52f};
     light(g_hearthPos, V3{1.f, 0.55f, 0.25f}, 4.5f, 2.3f, true, true, 0, "hearth");                   // 0

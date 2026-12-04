@@ -213,7 +213,7 @@ Sandfall's lead environment artist describes the game as "built around the idea 
 
 ## 12. Constraints, and what changes
 
-Unchanged: C++23 via `em++`; WebGL2; static hosting; `./build.sh`; CC0 / CC-BY assets with attribution. See [Run the site locally](README.md#run-the-site-locally) for setup and [Package and publish](docs/ENGINEERING.md#package-and-publish) for deployment.
+The original build used C++23. The current build uses C++26 via `em++`; WebGL2, static hosting, `./build.sh`, and asset attribution remain. See [Run the site locally](README.md#run-the-site-locally) for setup and [Package and publish](docs/ENGINEERING.md#package-and-publish) for deployment.
 
 The house and its script-free reading pages publish together. Journal Markdown is authoritative; the light bake ships with the world; the Curator speaks in subtitles and can optionally narrate through browser-local voice.
 

@@ -14,6 +14,12 @@ This guide shows how those two forms fit together so other Dessendre authors can
 | **Atelier world** | The camp and rooms, colliders and interactions, Curator, scene assets, arrival poses, and exhibit UI. | [`src/dessendre_world.cpp`](../src/dessendre_world.cpp), [`src/world.cpp`](../src/world.cpp), [`src/rooms.cpp`](../src/rooms.cpp), [`world.yaml`](../world.yaml), [`ui/`](../ui/) |
 | **Atelier text site** | Canonical routes, portfolio pages, publishing metadata, and the reading page layout. It uses no engine runtime. | [`content/publishing.toml`](../content/publishing.toml), [`portfolio/`](../portfolio/), [`tools/publish_portfolio.py`](../tools/publish_portfolio.py) |
 
+Start at `dessendre_world.cpp` when changing what the world does. Its `World` value names every hook:
+`init` loads content, `buildStatic` places the house, `onAction` handles interaction IDs, and `tick` advances
+live state. Keep conversions like `make_exhibit` separate from those hooks so they can be read without
+holding the whole lifecycle in mind. For a new live data exhibit, see [Dessendre’s browser API](https://github.com/JustinWoodring/dessendre/blob/main/docs/BROWSER.md);
+keep the ordinary text route independent of any optional service.
+
 ## One article, two entrances
 
 Write an essay or research entry under [`content/journals/`](../content/journals/). Use its front matter for title, description, date, and tags. `blog/` entries go to the Essays shelf and `research/` entries to Research; `now.md` and `workshop.md` are separate journals. Put attachments next to the relevant entry and use relative links. The `portfolio/pages/` and `portfolio/projects/` directories are for the text site’s navigation and project summaries, not extra copies of articles.
@@ -63,6 +69,10 @@ Run `./lint.sh --plan` after moving scenery; the plans in `.build/lint/` show wh
 
 `./build.sh` merges the versioned Dessendre bundle and the text build into `.build/site/`, then checks local links, entry routes, and assets. The camp can start without the interior model pack; the house starts loading when the visitor enters. The voice model is a separate download on supported browsers, and the text pages don’t request either pack.
 
-The [Atelier workflow](../.github/workflows/portfolio.yml) checks the text routes and pins Dessendre by commit. It checks out the public engine without a separate credential, so both jobs can run on fork pull requests. The `atelier-site` artifact is a preview, not a production deployment.
+The [Atelier workflow](../.github/workflows/portfolio.yml) checks the text routes, runs the C++ formatting
+and static analysis checks, verifies catalog ordering, and builds against public Dessendre `main`. The
+world build records the resolved engine SHA in the run summary so it can be reproduced. No separate
+credential is required for fork pull requests. The `atelier-site` artifact is a preview, not a production
+deployment.
 
 Publish the entire `.build/site/` tree at the origin root, including `.well-known/`. Serve `.wasm` as `application/wasm`, use HTTPS and directory indexes, keep HTML and the route manifest revalidatable, and preserve the `v` query in the asset cache key. Roll back the tree as one unit. Before promotion, try the routes with JavaScript off, the camp with WebGL2, one touch visit, and the Slatron round trip on the actual host.

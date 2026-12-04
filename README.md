@@ -6,7 +6,7 @@
 
 The web inherited the early 1990s model of linked documents. It’s still a good way to read and share information, but it doesn’t have to be the only way to experience it. **What changes when information has a place?** In the Atelier, a room establishes context before you open a document, objects can sit alongside related work, and a workbench lets you try an idea instead of just reading about it.
 
-The house uses [Dessendre](https://github.com/JustinWoodring/dessendre), a separate C++23/WebGL2 engine. It borrows the first-person language of games, but it’s a website first: you don’t have to walk through the house to follow a link. The 3D world is a proof of concept for representing information spatially alongside flat pages, not replacing them.
+The house uses [Dessendre](https://github.com/JustinWoodring/dessendre), a separate C++26/WebGL2 engine. It borrows the first-person language of games, but it’s a website first: you don’t have to walk through the house to follow a link. The 3D world is a proof of concept for representing information spatially alongside flat pages, not replacing them.
 
 ![The Atelier entrance card over a snowy camp and lamplit terrace](docs/screenshots/entry.webp)
 
@@ -35,7 +35,7 @@ The Camp and the Manor of *Clair Obscur: Expedition 33* inspired the setting. Se
 
 Download `atelier-site` from a successful [GitHub Actions run](https://github.com/JustinWoodring/atelier/actions/workflows/portfolio.yml) to try the combined site without compiling. Unpack it and serve its root over HTTP.
 
-To build from source, install **Emscripten**, **Clang** with C++23 support, and **Python 3.11+**. On Linux, install Liberation Serif for document generation. From the Atelier checkout, point `DESSENDRE` at a separate engine checkout (see [the CI workflow](.github/workflows/portfolio.yml) for the tested commit):
+To build from source, install **Emscripten** (6.0.13 in CI), **Clang** (LLVM 23 in CI), and **Python 3.11+**. On Linux, install Liberation Serif for document generation. From the Atelier checkout, point `DESSENDRE` at a current engine checkout:
 
 ```bash
 export DESSENDRE=/path/to/dessendre
@@ -49,6 +49,8 @@ Open [localhost:8099](http://localhost:8099) for the house or [localhost:8099/po
 ## Use the Atelier as a reference
 
 The [engineering guide](docs/ENGINEERING.md) follows a piece of content from Markdown to the browser and the world, shows how the Slatron exhibit is wired, and covers scene authoring, asset packing, and publication. Start there if you want to understand this project. If you want to **build your own world**, start with [Dessendre’s Parlour template and quickstart](https://github.com/JustinWoodring/dessendre#build-your-first-room), not a copy of this portfolio.
+
+For C++ changes, run `./check_cpp.sh` with LLVM 23 and see [AGENTS.md](AGENTS.md) for conventions. GitHub Actions runs the C++ checks alongside the text and world builds; the full build job records which Dessendre revision it tested.
 
 For an Atelier-specific bug, use [Atelier issues](https://github.com/JustinWoodring/atelier/issues). If it also happens in the Parlour or another world, report it to [Dessendre](https://github.com/JustinWoodring/dessendre/issues) with a small reproduction.
 

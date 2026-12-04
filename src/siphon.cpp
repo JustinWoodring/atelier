@@ -298,15 +298,19 @@ void buildSiphon(MeshBuilder& mb, V3 table){
     }
 }
 
-void addSiphonLight(){
-    World& w = theWorld();
+void addSiphonLight() {
     brew.burnerLight = -1;
-    if (!brew.placed || w.nlights >= MAX_LIGHTS) return;
-    brew.burnerLight = w.nlights++;
-    Light& light = w.lights[brew.burnerLight];
-    light = {brew.world.point(Wick+V3{0,.014f,.018f}),{1.f,.57f,.29f},.59f,0.f};
-    light.flicker = light.dynamic = true;
-    light.name = "siphon spirit burner";
+    if (!brew.placed) {
+        return;
+    }
+    brew.burnerLight = dessendre::add_light(theWorld(), Light{
+        .pos = brew.world.point(Wick + V3{0, .014f, .018f}),
+        .col = V3{1.f, .57f, .29f},
+        .radius = .59f,
+        .flicker = true,
+        .dynamic = true,
+        .name = "siphon spirit burner",
+    }).value_or(-1);
 }
 
 void siphonAction(bool tap, Host& host){
