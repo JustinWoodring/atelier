@@ -44,7 +44,7 @@ python3 -m pip install -r "$DESSENDRE/tools/requirements.txt" -r tools/requireme
 python3 -m http.server 8099 --directory .build/site
 ```
 
-Open [localhost:8099](http://localhost:8099) for the house or [localhost:8099/portfolio/](http://localhost:8099/portfolio/) for the text entrance. Both come from this checkout; neither requires the old Zola site. The CI artifact is a preview, not a production deployment.
+Open [localhost:8099](http://localhost:8099) for the house or [localhost:8099/portfolio/](http://localhost:8099/portfolio/) for the text entrance. Both build from this checkout without the legacy site. The CI artifact also includes the legacy routes and Qubit Simulator. See [production publishing](docs/ENGINEERING.md#package-and-publish) for deploy setup.
 
 ## Use the Atelier as a reference
 

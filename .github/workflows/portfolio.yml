@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the checked build to justinwoodring.com (main only)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -38,12 +43,12 @@ jobs:
       - uses: actions/checkout@v6
         with:
           repository: JustinWoodring/dessendre
-          ref: main
+          ref: ${{ vars.DESSENDRE_REF || 'main' }}
           path: .engine/dessendre
           persist-credentials: false
-      - name: Record the public Dessendre revision
+      - name: Record the Dessendre revision
         run: |
-          printf 'Dessendre main: `%s`\n' "$(git -C "$DESSENDRE" rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          printf 'Dessendre: `%s`\n' "$(git -C "$DESSENDRE" rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
@@ -72,9 +77,101 @@ jobs:
           source "$RUNNER_TEMP/emsdk/emsdk_env.sh"
           ./build.sh
           ./lint.sh
+      - uses: actions/checkout@v6
+        with:
+          repository: JustinWoodring/justinwoodring-site
+          ref: 31710b27ee6ba0f39e371c4f1bfaef3e5452c1f0
+          path: .legacy
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: JustinWoodring/qubit-simulator
+          ref: d2e6af5d51ec38f7db940cf92ee888a7083268f5
+          path: .qubit
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Stage legacy routes and the Qubit Simulator
+        shell: bash
+        run: |
+          npm ci --prefix .qubit
+          (cd .qubit && ./node_modules/.bin/vite build)
+          mkdir -p .legacy/static/qubit-simulator
+          cp -R .qubit/dist/. .legacy/static/qubit-simulator/
+          cp .qubit/assets/qubit-icon.png .legacy/static/qubit-simulator/assets/
+
+          # The legacy feed uses Tera's slice filter, removed in Zola 0.23.
+          archive="$RUNNER_TEMP/zola-v0.22.1-x86_64-unknown-linux-gnu.tar.gz"
+          curl -fsSL https://github.com/getzola/zola/releases/download/v0.22.1/zola-v0.22.1-x86_64-unknown-linux-gnu.tar.gz -o "$archive"
+          echo "0ca09aa40376aaa9ddfb512ff9ad963262ef95edb0d0f2d5ec6961b6f5cf22ef  $archive" | sha256sum --check
+          tar -xzf "$archive" -C "$RUNNER_TEMP" zola
+          (cd .legacy && "$RUNNER_TEMP/zola" build)
+          rsync -a --ignore-existing .legacy/public/ .build/site/
+          mkdir -p .build/site/atelier
+          cat > .build/site/atelier/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en">
+          <meta charset="utf-8">
+          <title>The Atelier has moved</title>
+          <link rel="canonical" href="https://justinwoodring.com/">
+          <meta http-equiv="refresh" content="0; url=/">
+          <p><a href="/">Continue to the Atelier</a></p>
+          </html>
+          HTML
+          for file in index.html index.js index.wasm index.data atelier-content.json \
+            portfolio/index.html blog/index.html blog/dessendre/index.html now/index.html \
+            research/index.html workshop/index.html 404.html atom.xml robots.txt sitemap.xml \
+            .well-known/security.txt assets/pgp.asc resume.pdf atelier/index.html \
+            qubit-simulator/index.html qubit-simulator/assets/qubit-icon.png; do
+            test -s ".build/site/$file" || { echo "::error::Missing $file in the release"; exit 1; }
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: atelier-site
           path: .build/site/
           include-hidden-files: true
           if-no-files-found: error
+
+  publish:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish))
+    needs: [text, release-preview]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency:
+      group: justinwoodring-com-production
+      cancel-in-progress: false
+    steps:
+      - name: Check for the deploy key
+        id: credentials
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.JUSTINWOODRING_USER_SSH_KEY }}
+        run: |
+          if [ -n "$DEPLOY_SSH_KEY" ]; then
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          elif [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            echo '::error::Set the JUSTINWOODRING_USER_SSH_KEY repository secret before publishing.'
+            exit 1
+          else
+            echo 'Production skipped: JUSTINWOODRING_USER_SSH_KEY is not configured.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/checkout@v6
+        if: steps.credentials.outputs.ready == 'true'
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        if: steps.credentials.outputs.ready == 'true'
+        with:
+          name: atelier-site
+          path: .build/site
+      - name: Publish to justinwoodring.com
+        if: steps.credentials.outputs.ready == 'true'
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.JUSTINWOODRING_USER_SSH_KEY }}
+        run: |
+          main=$(git ls-remote "https://github.com/$GITHUB_REPOSITORY.git" refs/heads/main)
+          if [ "${main%%[[:space:]]*}" != "$GITHUB_SHA" ]; then
+            echo 'A newer main revision superseded this release.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          bash tools/publish_site.sh .build/site

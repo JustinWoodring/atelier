@@ -69,10 +69,20 @@ Run `./lint.sh --plan` after moving scenery; the plans in `.build/lint/` show wh
 
 `./build.sh` merges the versioned Dessendre bundle and the text build into `.build/site/`, then checks local links, entry routes, and assets. The camp can start without the interior model pack; the house starts loading when the visitor enters. The voice model is a separate download on supported browsers, and the text pages don’t request either pack.
 
-The [Atelier workflow](../.github/workflows/portfolio.yml) checks the text routes, runs the C++ formatting
-and static analysis checks, verifies catalog ordering, and builds against public Dessendre `main`. The
-world build records the resolved engine SHA in the run summary so it can be reproduced. No separate
-credential is required for fork pull requests. The `atelier-site` artifact is a preview, not a production
-deployment.
+The [Atelier workflow](../.github/workflows/portfolio.yml) checks the text routes, runs C++ formatting
+and static analysis, checks catalog ordering, and builds against Dessendre `main` (or the optional
+`DESSENDRE_REF` repository variable). The run summary records the actual engine revision. Its
+`atelier-site` artifact contains the complete release: the Atelier at `/`, the text portfolio, the
+older site routes that Atelier does not replace, and `/qubit-simulator/`. `/atelier/` redirects to `/`.
 
-Publish the entire `.build/site/` tree at the origin root, including `.well-known/`. Serve `.wasm` as `application/wasm`, use HTTPS and directory indexes, keep HTML and the route manifest revalidatable, and preserve the `v` query in the asset cache key. Roll back the tree as one unit. Before promotion, try the routes with JavaScript off, the camp with WebGL2, one touch visit, and the Slatron round trip on the actual host.
+Production publishing runs only after both checks pass on `main`. Add `JUSTINWOODRING_USER_SSH_KEY`
+as an Actions repository secret in **JustinWoodring/atelier**. It must be the private key whose public
+key is authorized for `justinwoodring@justinwoodring.com`; copying a rejected key will not work.
+Main pushes publish automatically once the secret exists. To publish without another push, run
+**Check and package the Atelier** on `main` with **Publish the checked build** selected. Pull requests
+and ordinary manual runs only build a preview and do not need the secret.
+
+The publisher uploads the checked artifact, including `.well-known/`, to a staging directory beside
+the existing site. It only switches the served directory after unpacking succeeds, then checks the
+public pages against the artifact and checks the WASM MIME type. Keep HTTPS and directory indexes
+enabled, revalidate HTML and the route manifest, and preserve the `v` query in the asset cache key.
