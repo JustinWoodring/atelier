@@ -7,4 +7,4 @@ The Atelier is a personal website with two ways in. This text portfolio is for r
 
 The web is good at linking documents. I wanted to see what happens when the information in those documents also has a place. A shelf puts pieces of writing in view together; a workbench can let you try the idea an article describes. Neither replaces a page you can link to and read on its own.
 
-I built the house with [Dessendre](https://github.com/JustinWoodring/dessendre), a separate engine that uses game technology for walkable worlds on the web. [The drawing engine notebook](entry:camp-rendering) covers what I’m learning about geometry, light, materials, and the cost of delivering a 3D space in a browser.
+I built the house with [Dessendre](entry:projects/dessendre), a separate engine that uses game technology for walkable worlds on the web. [The drawing engine notebook](entry:camp-rendering) covers what I’m learning about geometry, light, materials, and the cost of delivering a 3D space in a browser.

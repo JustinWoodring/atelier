@@ -16,6 +16,7 @@ I work on security in shared quantum systems: what an execution service can chec
 ## Software
 
 - **[Slatron](entry:projects/slatron)** — distributed TV scheduling and digital signage.
+- **[Dessendre](entry:projects/dessendre)** — a C++26/WebAssembly engine for walkable 3D worlds on the web.
 - **[The Atelier](entry:projects/atelier)** — a browsable house and night camp for my work and writing.
 - **[Capibara](entry:projects/capibara)** — C library documentation delivered through an API and editor plug-ins.
 - **[AutopilotV](entry:projects/autopilotv)** — a desktop orchestrator for coding-agent workflows.

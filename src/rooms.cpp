@@ -385,6 +385,29 @@ static void languageCabinet(MeshBuilder& mb, Room& r){
                 "<b>E</b> &nbsp;·&nbsp; Languages by Affection — read the catalogue");
 }
 
+static void dessendreDisplay(MeshBuilder& mb, Room& r){
+    // In the band between the spare canvases and the Wright painting.
+    constexpr float left = 6.62f, right = 8.86f, bottom = 1.24f, top = 2.015f;
+    constexpr float face = AZ0 + 0.042f;
+    mb.box({left, bottom, AZ0 + 0.001f}, {right, top, face}, M_WALNUT_DARK);
+
+    // A mounted view of the Parlour; the maker's mark and inscription share the left bay.
+    mountedArt(mb, 1, face, 1.f, 8.17f, 1.625f, 1.096f, 0.685f,
+               M_DESSENDRE_PARLOUR, 0.026f, P_BEAD, NP(P_BEAD), M_BRASS, 0.65f, 0.002f);
+    mountedArt(mb, 1, face, 1.f, 7.13f, 1.70f, 0.388f, 0.388f,
+               M_DESSENDRE_MARK, 0.020f, P_BEAD, NP(P_BEAD), M_BRASS, 0.65f, 0.002f);
+    if (const PlateRect* inscription = plateRect("dessendre")){
+        boxAxis(mb, 1, face, face + 0.012f, 6.83f, 7.43f, 1.30f, 1.46f, M_BRASS);
+        hangQuad(mb, 1, face + 0.013f, 1.f, 7.13f, 1.38f, 0.576f, 0.144f, M_DESSENDRE_PLAQUE, inscription);
+    }
+    // Match the exhibit's warm highlights without adding another scene light.
+    pictureLight(mb, 1, face, 1.f, 7.13f, 1.99f);
+
+    if (const int entry = g_content.entryByFile("blog/dessendre"); entry >= 0)
+        r.inter(left, bottom, AZ0, right, top, face + 0.014f, AC_JOURNAL, entry,
+                "<b>E</b> &nbsp;·&nbsp; Dessendre — read “Dessendre: A Web You Can Walk Through”");
+}
+
 void buildAtelier(MeshBuilder& mb){
     Room r;
     Hole hso[1] = {{6.2f, 8.8f, 0.8f, 3.2f}};
@@ -422,6 +445,7 @@ void buildAtelier(MeshBuilder& mb){
     mb.rect(2, AH, AX0, sx0, sz0, sz1, -1, M_PLASTER);
     mb.rect(2, AH, sx1, AX1, sz0, sz1, -1, M_PLASTER);
     languageCabinet(mb, r);
+    dessendreDisplay(mb, r);
     // Working light from the south window; the east wall display has a clear approach.
     constexpr float bx0 = 6.40f, bx1 = 8.72f, bz0 = 1.74f, bz1 = 2.39f, benchTop = 0.89f;
     mb.box({bx0, 0.83f, bz0}, {bx1, benchTop, bz1}, M_PLANKS_BROWN);

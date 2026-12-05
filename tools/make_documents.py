@@ -73,6 +73,7 @@ LABELS = [
     ('now', 'NOW', "the keeper's letter · updated when the picture changes"),
     ('seal', 'THE SEAL', 'PGP · AE4C 0E48 E246 DBB0 0427'),
     ('flag', 'THE EXPEDITION', 'sleep by the fire to leave'),
+    ('dessendre', 'DESSENDRE', 'The Parlour · a world built with the engine'),
 ]
 
 _pen = ImageDraw.Draw(Image.new('L', (4, 4)))

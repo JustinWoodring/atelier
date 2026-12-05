@@ -20,12 +20,12 @@ The house uses [Dessendre](https://github.com/JustinWoodring/dessendre), a separ
 | **Camp** | Brew coffee with the Belgian balance siphon, open a field notebook, or try Lua in the Rune Journal. |
 | **Foyer** | Play the piano, light a candle, or talk to the Curator at his desk. |
 | **Salon d’honneur** | Look through degrees, a patent, research posters, and the résumé. |
-| **Atelier** | Visit the Slatron workbench or explore the Qubit Simulator orrery. |
+| **Atelier** | Find the Dessendre engine exhibit, try the Slatron workbench, or explore the Qubit Simulator orrery. |
 | **Library** | Open the Journal at the reading stand or pick a book from the shelves. |
 
 Use **WASD** or the arrow keys to walk, click the view to look with the mouse (or use **Q/F** and **Page Up/Down**), and press **E** to interact. **R** opens Rooms & Settings, **C** calls the Curator, **N** opens the Rune Journal, and **Esc** goes back or releases mouse look. On touch, drag the movement pad to walk and the scene to look.
 
-Curator voice and lo-fi are on by default, but you can turn either off before entering. Voice runs locally and may download about **1.6 GB** on a WebGPU device; subtitles and the text-based clerk don’t need it. Lite mode and reduced-motion support are also available.
+Lo-fi is on by default. Curator voice starts off on iOS and Android and on elsewhere; you can change either setting before entering. Voice runs locally and may download about **1.6 GB** on a WebGPU device. Subtitles and the text-based Clerk don’t need it. Lite mode and reduced-motion support are also available.
 
 ![The foyer’s gilt walls and checker-marble floor frame the library arch](docs/screenshots/foyer.webp)
 

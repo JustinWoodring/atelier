@@ -22,6 +22,7 @@ navigation:
     - { label: Library, pose: [library, 0, -4.25, 0, 0] }
   exhibits:
     blog/introducing_slatron: [atelier, 6.82, 0.94, 180, -27]
+    blog/dessendre: [atelier, 8.34, -0.95, -17, 0]
 guide:
   name: The Curator
   clerk: The Clerk

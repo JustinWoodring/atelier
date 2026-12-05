@@ -9,3 +9,4 @@ author = "Justin Woodring"
 # Keys are journal IDs used by the rooms and the deep-link query, not URL slugs.
 [exhibits]
 "blog/introducing_slatron" = "slatron"
+"blog/dessendre" = "dessendre"

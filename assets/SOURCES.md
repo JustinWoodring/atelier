@@ -1,6 +1,6 @@
 # Asset sources
 
-Every asset here is CC0 or public domain. Gathered by `tools/fetch_assets.sh`.
+Third-party assets gathered by `tools/fetch_assets.sh` are CC0 or public domain. Other assets and their sources are noted below.
 
 ## Architecture textures
 
@@ -100,6 +100,13 @@ The Belgian balance siphon is an original Atelier model. `tools/make_siphon.py` 
 | `degas_absinthe` | In a Café (L'Absinthe) | Edgar Degas | 1876 | [Musée d'Orsay, Paris, via Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Edgar_Degas_-_In_a_Café_-_Google_Art_Project.jpg) | Public domain |
 | `wright_air_pump` | An Experiment on a Bird in an Air Pump | Joseph Wright of Derby | 1768 | [The National Gallery, London, via Wikimedia Commons](https://commons.wikimedia.org/wiki/File:An_Experiment_on_a_Bird_in_an_Air_Pump_by_Joseph_Wright_of_Derby,_1768.jpg) | Public domain |
 | `puvis_or_tapestry` | The Sacred Grove, Beloved of the Arts and the Muses | Pierre Puvis de Chavannes | 1884 | [Art Institute of Chicago, via Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pierre_Puvis_de_Chavannes_-_The_Sacred_Grove,_Beloved_of_the_Arts_and_the_Muses_-_1922.445_-_Art_Institute_of_Chicago.jpg) | Public domain |
+
+## Dessendre display
+
+- `art/dessendre-parlour.jpg` is a JPEG conversion of Justin Woodring’s [Parlour screenshot](https://github.com/JustinWoodring/dessendre/blob/main/docs/screenshots/parlour.webp).
+- `art/dessendre-mark.png` rasterizes Justin Woodring’s [Dessendre mark](https://github.com/JustinWoodring/dessendre/blob/main/template/assets/art/dessendre-logo.svg).
+
+Both come from the [MIT-licensed Dessendre project](https://github.com/JustinWoodring/dessendre/blob/main/LICENSE).
 
 ## Portrait
 

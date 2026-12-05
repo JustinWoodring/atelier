@@ -95,14 +95,14 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--deep); color:v
     <noscript><p>Exploring the 3D house requires JavaScript. The portfolio below does not.</p></noscript>
     <button id="enterBtn" type="button" disabled>ENTER THE CAMP</button>
     <div id="gameControls">
-      <div id="mLegend"><b>W A S D</b> walk · <b>E</b> interact · <b>R</b> rooms · <b>Esc</b> back</div>
+      <div id="mLegend"><b>WASD / arrows</b> walk · <b>E</b> interact · <b>R</b> rooms · <b>Esc</b> back</div>
       <div id="mToggles">
-        <button class="tgl on" id="tglVoice" type="button" aria-describedby="mLLM">VOICE: ON</button>
+        <button class="tgl" id="tglVoice" type="button" aria-describedby="mLLM">VOICE</button>
         <button class="tgl on" id="tglMusic" type="button">LO-FI MUSIC: ON</button>
         <button class="tgl" id="tglLite">LITE MODE: OFF</button>
         <button class="tgl" type="button" data-expedition-journal>Rune journal</button>
       </div>
-      <div id="mLLM">With Voice on, entering may download about 1.6 GB on WebGPU devices. Turn Voice off to skip it.</div>
+      <div id="mLLM">Voice is off by default on iOS and Android. With Voice on, the first visit may download about 1.6 GB on devices with WebGPU.</div>
     </div>
     <p id="bootError" role="status" hidden></p>
     <nav id="textNav" aria-label="Text portfolio">

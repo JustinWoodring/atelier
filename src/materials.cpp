@@ -98,6 +98,10 @@ int atelierMaterialsRegister(const char* assetRoot){
     { auto d = matDef(M_SANDSTONE); d.name = "sandstone_column";
       d.proj = PR_UV; d.textureSource = M_SANDSTONE; push(d); }
     push(matDefFiles("doc_cv", "docs/cv.png", "", "", WHITE, .72f, 0.f, 1.f, PR_UV, MM_SURF, 0.f, false));
+    push(matDefFiles("dessendre_parlour", "art/dessendre-parlour.jpg", "", "", WHITE, .9f, 0.f, 1.f, PR_UV, MM_EMISSIVE, .28f, false));
+    push(matDefFiles("dessendre_mark", "art/dessendre-mark.png", "", "", WHITE, .9f, 0.f, 1.f, PR_UV, MM_EMISSIVE, .46f, false));
+    { auto plaque = matDef(M_PLATE); plaque.name = "dessendre_plaque";
+      plaque.textureSource = M_PLATE; plaque.mode = MM_EMISSIVE; plaque.emis = .32f; push(plaque); }
 
     for (int m : {M_FLAME, M_GLOW_WARM, M_GLOW_COOL, M_GLOW_ROSE, M_SMOKE, M_EMBER, M_CHROMA, M_LUMINA, M_MOONGLOW, M_SNOW}) matDefMut(m).additive = true;
     matDefMut(M_SMOKE).emis = 0.022f; matDefMut(M_SMOKE).tint = V3{1.f, 0.86f, 0.72f};   // lit from below by the fire it leaves; at 0.045 it read as a cloud bank behind the chimney
