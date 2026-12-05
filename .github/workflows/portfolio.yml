@@ -145,15 +145,15 @@ jobs:
       - name: Check for the deploy key
         id: credentials
         env:
-          DEPLOY_SSH_KEY: ${{ secrets.JUSTINWOODRING_USER_SSH_KEY }}
+          DEPLOY_SSH_KEY: ${{ secrets.JUSTINWOODRING_ATELIER_SSH_KEY }}
         run: |
           if [ -n "$DEPLOY_SSH_KEY" ]; then
             echo 'ready=true' >> "$GITHUB_OUTPUT"
           elif [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
-            echo '::error::Set the JUSTINWOODRING_USER_SSH_KEY repository secret before publishing.'
+            echo '::error::Set the JUSTINWOODRING_ATELIER_SSH_KEY repository secret before publishing.'
             exit 1
           else
-            echo 'Production skipped: JUSTINWOODRING_USER_SSH_KEY is not configured.' >> "$GITHUB_STEP_SUMMARY"
+            echo 'Production skipped: JUSTINWOODRING_ATELIER_SSH_KEY is not configured.' >> "$GITHUB_STEP_SUMMARY"
           fi
       - uses: actions/checkout@v6
         if: steps.credentials.outputs.ready == 'true'
@@ -167,7 +167,7 @@ jobs:
       - name: Publish to justinwoodring.com
         if: steps.credentials.outputs.ready == 'true'
         env:
-          DEPLOY_SSH_KEY: ${{ secrets.JUSTINWOODRING_USER_SSH_KEY }}
+          DEPLOY_SSH_KEY: ${{ secrets.JUSTINWOODRING_ATELIER_SSH_KEY }}
         run: |
           main=$(git ls-remote "https://github.com/$GITHUB_REPOSITORY.git" refs/heads/main)
           if [ "${main%%[[:space:]]*}" != "$GITHUB_SHA" ]; then

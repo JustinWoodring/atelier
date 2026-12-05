@@ -75,7 +75,7 @@ and static analysis, checks catalog ordering, and builds against Dessendre `main
 `atelier-site` artifact contains the complete release: the Atelier at `/`, the text portfolio, the
 older site routes that Atelier does not replace, and `/qubit-simulator/`. `/atelier/` redirects to `/`.
 
-Production publishing runs only after both checks pass on `main`. Add `JUSTINWOODRING_USER_SSH_KEY`
+Production publishing runs only after both checks pass on `main`. Add `JUSTINWOODRING_ATELIER_SSH_KEY`
 as an Actions repository secret in **JustinWoodring/atelier**. It must be the private key whose public
 key is authorized for `justinwoodring@justinwoodring.com`; copying a rejected key will not work.
 Main pushes publish automatically once the secret exists. To publish without another push, run
