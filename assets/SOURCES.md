@@ -114,6 +114,8 @@ Both come from the [MIT-licensed Dessendre project](https://github.com/JustinWoo
 
 `art/dahlia-portrait.jpg` is Dahlia Alkadi’s graduation photograph, supplied by Justin Woodring for display in the Atelier. Personal photograph; not covered by the engine’s MIT license.
 
+`static/assets/justin-woodring-portrait.jpg`, published with the text site, is the same photograph again: the entrance card shows it before the house has loaded.
+
 ## Salon documents
 
 - `docs/cv.png` renders page 1 of Justin Woodring’s public `portfolio/static/resume.pdf`.

@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Atelier — the house of Justin Woodring</title>
-<meta name="description" content="Welcome to the Atelier. The keeper is away on expedition, but I’ve lit the lamps. Come in and look through Justin Woodring’s research, projects, and writing.">
+<title>The Atelier — Justin Woodring’s Portfolio</title>
+<meta name="description" content="Justin Woodring’s portfolio, kept as a Belle Époque house you can walk through. He is a software engineer and a PhD candidate at LSU in quantum cybersecurity; the house holds his research, projects, and writing. The keeper is away on expedition, but I’ve lit the lamps.">
 <link rel="canonical" href="https://justinwoodring.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Atelier">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://justinwoodring.com/">
-<meta property="og:title" content="The Atelier — the house of Justin Woodring">
-<meta property="og:description" content="Welcome to the Atelier. The keeper is away on expedition, but I’ve lit the lamps. Come in and look through Justin Woodring’s research, projects, and writing.">
+<meta property="og:title" content="The Atelier — Justin Woodring’s Portfolio">
+<meta property="og:description" content="Justin Woodring’s portfolio, kept as a Belle Époque house you can walk through. He is a software engineer and a PhD candidate at LSU in quantum cybersecurity; the house holds his research, projects, and writing. The keeper is away on expedition, but I’ve lit the lamps.">
 <meta property="og:image" content="https://justinwoodring.com/assets/atelier-social.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Atelier’s candlelit foyer, with gilt paintings and a stone arch opening onto the library.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="The Atelier — the house of Justin Woodring">
-<meta name="twitter:description" content="Welcome to the Atelier. The keeper is away on expedition, but I’ve lit the lamps. Come in and look through Justin Woodring’s research, projects, and writing.">
+<meta name="twitter:title" content="The Atelier — Justin Woodring’s Portfolio">
+<meta name="twitter:description" content="Justin Woodring’s portfolio, kept as a Belle Époque house you can walk through. He is a software engineer and a PhD candidate at LSU in quantum cybersecurity; the house holds his research, projects, and writing. The keeper is away on expedition, but I’ve lit the lamps.">
 <meta name="twitter:image" content="https://justinwoodring.com/assets/atelier-social.jpg">
 <meta name="twitter:image:alt" content="The Atelier’s candlelit foyer, with gilt paintings and a stone arch opening onto the library.">
 <link rel="alternate" type="application/atom+xml" title="The Atelier" href="./atom.xml">
@@ -47,26 +47,35 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--deep); color:v
 #toast{position:absolute;left:50%;top:15%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);text-align:center;font-family:"IM Fell English",serif;font-size:17px;font-style:italic;color:#efe6cf;text-shadow:0 1px 6px #000;opacity:0;transition:opacity .4s;padding:12px 20px;background:rgba(23,18,37,.8);border:1px solid rgba(201,168,106,.25);}
 #toast.show{opacity:1;}
 
-/* ---------- the menu over the live camp ---------- */
+/* ---------- the menu over the live camp: whose house this is, and what is in it ---------- */
 #menu{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-start;overflow:auto;padding:24px 7vw;background:linear-gradient(90deg, rgba(13,10,20,.86) 0%, rgba(13,10,20,.6) 38%, rgba(13,10,20,0) 70%);}
-#menuCard{margin:auto 0;max-width:440px;min-width:0;padding:clamp(20px,7vw,46px) clamp(20px,7vw,48px) clamp(20px,7vw,38px);border:1px solid rgba(201,168,106,.5);outline:1px solid rgba(201,168,106,.16);outline-offset:6px;background:linear-gradient(160deg, rgba(23,18,37,.92), rgba(13,10,20,.94));box-shadow:0 24px 70px rgba(0,0,0,.65);}
-#mKicker{font-family:"Cinzel",serif;font-size:10px;letter-spacing:.5em;color:rgba(201,168,106,.6);}
-#mTitle{font-family:"Cinzel",serif;font-weight:700;font-size:clamp(24px,8vw,34px);letter-spacing:.26em;margin:14px 0 6px;color:#e9dfc8;}
-#mSub{font-family:"IM Fell English",serif;font-style:italic;font-size:19px;color:#c9a86a;}
-#mWho{font-family:"Cormorant Garamond",serif;font-size:18px;line-height:1.5;margin:20px 0 12px;color:rgba(233,223,200,.85);}
-#mPortfolio{font:italic 15px/1.5 "IM Fell English",serif;color:rgba(233,223,200,.7);margin-bottom:16px;}
-#textNav{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:20px;font:15px/1.6 "IM Fell English",serif;}
+#menuCard{margin:auto 0;max-width:480px;min-width:0;padding:clamp(18px,6vw,34px) clamp(20px,7vw,40px) clamp(18px,6vw,28px);border:1px solid rgba(201,168,106,.5);outline:1px solid rgba(201,168,106,.16);outline-offset:6px;background:linear-gradient(160deg, rgba(23,18,37,.92), rgba(13,10,20,.94));box-shadow:0 24px 70px rgba(0,0,0,.65);}
+#mIdentity{display:flex;flex-wrap:wrap;align-items:center;gap:16px 18px;}
+#mIdentity>div{flex:1 1 240px;min-width:0;}
+#mPortrait{flex:none;width:88px;height:106px;object-fit:cover;object-position:50% 22%;border-radius:50%;border:1px solid rgba(201,168,106,.8);outline:1px solid rgba(201,168,106,.28);outline-offset:4px;box-shadow:0 0 0 5px rgba(201,168,106,.07), 0 10px 26px rgba(0,0,0,.55);}
+#mKicker{font-family:"Cinzel",serif;font-size:10px;letter-spacing:.38em;color:rgba(201,168,106,.78);}
+#mTitle{font-family:"Cinzel",serif;font-weight:700;font-size:clamp(24px,8vw,34px);letter-spacing:.22em;margin:10px 0 6px;color:#e9dfc8;}
+#mSub{font-family:"IM Fell English",serif;font-style:italic;font-size:18px;color:#c9a86a;}
+#mWho{font-family:"Cormorant Garamond",serif;font-size:18px;line-height:1.5;margin:20px 0 10px;color:rgba(233,223,200,.85);}
+#mRole{font-family:"Cormorant Garamond",serif;font-size:19.5px;line-height:1.45;margin:0 0 18px;color:rgba(233,223,200,.92);}
+#mRole b{color:var(--gold);font-weight:600;}
+#mGlance,#mSettings{margin-top:14px;}
+#mGlance summary,#mSettings summary{font:italic 16px/1.4 "IM Fell English",serif;color:rgba(201,168,106,.9);cursor:pointer;}
+#mGlance summary::marker,#mSettings summary::marker{color:rgba(201,168,106,.55);}
+#mGlance ul{list-style:none;margin:10px 0 2px;display:grid;gap:6px;font-family:"Cormorant Garamond",serif;font-size:16.5px;line-height:1.4;color:rgba(233,223,200,.8);}
+#mGlance li b{color:rgba(201,168,106,.95);font-weight:600;letter-spacing:.04em;}
+#textNav{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:18px;font:15px/1.6 "IM Fell English",serif;}
 #textNav a{color:var(--gold);text-underline-offset:.16em;}
 #textNav a:hover,#textNav a:focus-visible{color:var(--paper);}
 #enterBtn{font-family:"Cinzel",serif;font-size:13px;letter-spacing:.3em;padding:14px 30px;color:var(--plum);background:linear-gradient(180deg,#d7bb85,#b8974e);border:0;cursor:pointer;box-shadow:0 6px 24px rgba(201,168,106,.25);transition:transform .15s, box-shadow .15s;}
 #enterBtn:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(201,168,106,.4);}
 #enterBtn:disabled{opacity:.62;cursor:default;transform:none;box-shadow:none;}
-#mLegend{font-family:"Cormorant Garamond",serif;font-size:15px;line-height:1.75;margin:24px 0 18px;color:rgba(233,223,200,.65);}
+#mLegend{font-family:"Cormorant Garamond",serif;font-size:15px;line-height:1.75;margin:10px 0 12px;color:rgba(233,223,200,.65);}
 #mLegend b{color:rgba(201,168,106,.9);font-weight:600;letter-spacing:.06em;}
 #mToggles{display:flex;gap:10px;flex-wrap:wrap;}
 .tgl{font-family:"Cinzel",serif;font-size:10px;letter-spacing:.24em;padding:9px 14px;color:rgba(233,223,200,.6);background:transparent;border:1px solid rgba(201,168,106,.25);cursor:pointer;transition:all .2s;}
 .tgl.on{color:#e9dfc8;border-color:rgba(201,168,106,.6);}
-#mLLM{font-family:"IM Fell English",serif;font-size:13px;font-style:italic;margin-top:16px;color:rgba(201,168,106,.55);}
+#mLLM{font-family:"IM Fell English",serif;font-size:13px;font-style:italic;margin-top:12px;color:rgba(201,168,106,.55);}
 
 /* ---------- the boot veil ---------- */
 #boot{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:var(--deep);}
@@ -86,8 +95,14 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--deep); color:v
   #boot,#canvas,#hud,#gameControls,#enterBtn,#mKicker,#mSub{display:none;}
   #menu{position:static;display:block;background:none;padding:3rem 1.25rem;}
   #menuCard{max-width:42rem;margin:auto;padding:0;border:0;outline:0;background:none;box-shadow:none;}
-  #mTitle{margin:0 0 1rem;color:inherit;font:700 2rem/1.2 system-ui,sans-serif;letter-spacing:0;}
-  #mWho,#mPortfolio,#textNav{color:inherit;font:16px/1.55 system-ui,sans-serif;}
+  #mIdentity{display:flex;align-items:center;gap:1.25rem;}
+  #mPortrait{width:96px;height:116px;border:1px solid #b8b8b8;outline:0;box-shadow:none;}
+  #mTitle{margin:0;color:inherit;font:700 2rem/1.2 system-ui,sans-serif;letter-spacing:0;}
+  #mWho,#mRole,#mGlance,#textNav{color:inherit;font:16px/1.55 system-ui,sans-serif;}
+  #mRole{margin:1rem 0;}
+  #mRole b,#mGlance li b,#mGlance summary{color:inherit;font:inherit;}
+  #mGlance{margin:0 0 1rem;}
+  #mGlance ul{display:block;margin:.5rem 0 0;padding-left:1.25rem;list-style:disc;}
   #textNav a,#textNav a:hover,#textNav a:focus-visible{color:#15488b;}
 </style></noscript>
 </head>
@@ -103,22 +118,40 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--deep); color:v
 
 <main id="menu" aria-labelledby="mTitle">
   <div id="menuCard">
-    <div id="mKicker">A BELLE ÉPOQUE HOUSE, LIT FOR ONE VISITOR</div>
-    <h1 id="mTitle">The Atelier</h1>
-    <div id="mSub">the keeper is away on his expedition</div>
-    <p id="mWho">Four rooms and a camp for Justin Woodring’s work and writing. The Curator keeps the house while its owner is away.</p>
-    <p id="mPortfolio">Justin Woodring’s portfolio, room by room.</p>
+    <div id="mIdentity">
+      <img id="mPortrait" src="./assets/justin-woodring-portrait.jpg" width="460" height="460" alt="Justin Woodring">
+      <div>
+        <div id="mKicker">JUSTIN WOODRING’S PORTFOLIO</div>
+        <h1 id="mTitle">The Atelier</h1>
+        <div id="mSub">the keeper is away on his expedition</div>
+      </div>
+    </div>
+    <p id="mWho">Justin Woodring’s portfolio, kept as a Belle Époque house: four rooms and a camp for his work and writing, tended by the Curator while its owner is away.</p>
+    <p id="mRole">By trade a <b>software engineer</b>; by study a <b>doctoral candidate at Louisiana State University</b>, in <b>quantum cybersecurity</b>.</p>
     <noscript><p>Exploring the 3D house requires JavaScript. The portfolio below does not.</p></noscript>
     <button id="enterBtn" type="button" disabled>ENTER THE CAMP</button>
+    <details id="mGlance">
+      <summary>What the house holds</summary>
+      <ul>
+        <li><b>Research</b> — quantum threat modeling, AI agent governance, and the orchestration layers for autonomous software production, in LSU’s Cybersecurity Lab</li>
+        <li><b>Projects</b> — Dessendre, the engine this house is built with; Slatron, for television scheduling; the Qubit Simulator</li>
+        <li><b>Writing</b> — essays across five lenses: theory, physics, systems, agents, reflections</li>
+        <li><b>Degrees</b> — a B.S. from Southeastern Louisiana University and an M.S. from Louisiana State University; the doctorate is the frame still being filled</li>
+        <li><b>Community</b> — quantumBR, Baton Rouge’s quantum computing community, which he founded and leads</li>
+      </ul>
+    </details>
     <div id="gameControls">
-      <div id="mLegend"><b>WASD / arrows</b> walk · <b>Click</b> to look with the mouse · <b>E</b> interact · <b>R</b> rooms · <b>Esc</b> back</div>
-      <div id="mToggles">
-        <button class="tgl" id="tglVoice" type="button" aria-describedby="mLLM">VOICE</button>
-        <button class="tgl on" id="tglMusic" type="button">LO-FI MUSIC: ON</button>
-        <button class="tgl" id="tglLite">LITE MODE: OFF</button>
-        <button class="tgl" type="button" data-expedition-journal>Rune journal</button>
-      </div>
-      <div id="mLLM">Voice is off by default on iOS and Android. With Voice on, the first visit may download about 1.6 GB on devices with WebGPU.</div>
+      <details id="mSettings">
+        <summary>Controls &amp; settings</summary>
+        <div id="mLegend"><b>WASD / arrows</b> walk · <b>Click</b> to look with the mouse · <b>E</b> interact · <b>R</b> rooms · <b>Esc</b> back</div>
+        <div id="mToggles">
+          <button class="tgl" id="tglVoice" type="button" aria-describedby="mLLM">VOICE</button>
+          <button class="tgl on" id="tglMusic" type="button">LO-FI MUSIC: ON</button>
+          <button class="tgl" id="tglLite" type="button">LITE MODE: OFF</button>
+          <button class="tgl" type="button" data-expedition-journal>Rune journal</button>
+        </div>
+        <div id="mLLM">Voice is off by default on iOS and Android. With Voice on, the first visit may download about 1.6 GB on devices with WebGPU.</div>
+      </details>
     </div>
     <p id="bootError" role="status" hidden></p>
     <nav id="textNav" aria-label="Text portfolio">
