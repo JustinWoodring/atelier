@@ -136,7 +136,7 @@ the text pages and in-world journal; there is no build-time sync from a second w
 content/
   journals/      canonical writing and research, with attachments
   honours/       the facts behind the Salon objects, one file each; front matter drives the plate text
-  curator.md     the Curator’s persona and house facts
+  curator.md     the Curator’s house facts and spoken lines; character and rules of speech in docs/CURATOR.md
 ```
 
 - **Front matter is authoritative.** Titles, dates, and descriptions come from each entry. The path decides the shelf: `blog` → Essays, `research` → Research, `now` and `workshop` → Journals.
