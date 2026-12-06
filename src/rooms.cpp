@@ -53,6 +53,42 @@ static void frontDoor(MeshBuilder& mb){
     }
 }
 
+// Two curling brass sprigs sit just proud of the walnut, clear of the portrait frames.
+static void mantel_inlay(MeshBuilder& mesh, float face){
+    const auto triangle = [&](V2 a, V2 b, V2 c, float relief = 0.f) {
+        const auto point = [&](V2 p) { return V3{face + relief, 3.01f + p.y, 1.5f + p.x}; };
+        if ((b.y - a.y)*(c.x - a.x) < (b.x - a.x)*(c.y - a.y)) std::swap(b, c);
+        mesh.tri(point(a), point(b), point(c), {1.f, 0.f, 0.f}, M_BRASS);
+    };
+    const auto leaf = [&](V2 base, V2 tip, float width) {
+        const V2 mid{(base.x + tip.x)*.5f, (base.y + tip.y)*.5f};
+        const V2 edge{(tip.y - base.y)*width, (base.x - tip.x)*width};
+        const V2 left{mid.x + edge.x, mid.y + edge.y};
+        const V2 right{mid.x - edge.x, mid.y - edge.y};
+        // Lift the leaves a millimetre where they meet the stems.
+        triangle(base, left, tip, .001f);
+        triangle(base, tip, right, .001f);
+    };
+    const auto stem_height = [](float t) { return .046f*std::sin(PI*(t - .17f)); };
+    for (float side : {-1.f, 1.f}){
+        const auto stem = [&](float t, float offset) {
+            return V2{side*(.032f + .43f*t), stem_height(t) + offset*(1.f - .7f*t)};
+        };
+        for (int i = 0; i < 20; ++i){
+            const float start = i/20.f, end = (i + 1)/20.f;
+            const V2 a = stem(start, -.006f), b = stem(end, -.006f);
+            const V2 c = stem(end, .006f), d = stem(start, .006f);
+            triangle(a, b, c);
+            triangle(a, c, d);
+        }
+        for (int i = 0; i < 4; ++i){
+            const V2 base = stem(.20f + .19f*i, 0.f);
+            leaf(base, {base.x + side*.105f, base.y + (i % 2 == 0 ? .060f : -.054f)}, .13f);
+        }
+    }
+    leaf({0.f, -.032f}, {0.f, .080f}, .21f);
+}
+
 static void fireplace(MeshBuilder& mb){
     Room r;
     float bx0 = FX0, bx1 = FOYER_HEARTH_FACE, z0 = 0.25f, z1 = 2.75f;
@@ -83,6 +119,7 @@ static void fireplace(MeshBuilder& mb){
     mb.box({bx1 + .002f, 1.80f, .48f}, {panel_face, 3.17f, 2.52f}, M_WALNUT_DARK);
     frameOn(mb, 0, panel_face, 1.f, 1.5f, 2.485f, 1.94f, 1.27f, .042f,
             P_FRAME, NP(P_FRAME), M_WALNUT, .65f);
+    mantel_inlay(mb, panel_face + .003f);
     constexpr float justin_center = 1.95f, dahlia_center = 1.05f;
     const auto mount_portrait = [&](float center, int material, const char* plate, int action,
                                     int argument, const char* prompt) {
