@@ -17,7 +17,7 @@ The house uses [Dessendre](https://github.com/JustinWoodring/dessendre), a separ
 
 | If you go exploring | What to try |
 | --- | --- |
-| **Camp** | Brew coffee with the Belgian balance siphon, open a field notebook, or try Lua in the Rune Journal. |
+| **Camp** | Start with *A First Visit* on the lamplit table, brew coffee with the Belgian balance siphon, or try Lua in the Rune Journal. |
 | **Foyer** | Play the piano, light a candle, or talk to the Curator at his desk. |
 | **Salon d’honneur** | Look through degrees, a patent, research posters, and the résumé. |
 | **Atelier** | Find the Dessendre engine exhibit, try the Slatron workbench, or explore the Qubit Simulator orrery. |

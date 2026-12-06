@@ -17,7 +17,7 @@ This is what's actually on the desk. The page exists because I'd rather you judg
 
 ## Technologies, by affection
 
-- **C++** — modern systems work, 3D engineering and hardware acceleration. The Atelier builds as C++26; the camp notebook explores which features are worth using.
+- **C++** — modern systems work, 3D engineering and hardware acceleration. The Atelier builds as C++26; [my C++26 notes](/notebooks/camp-cpp26/) explore which features are worth using.
 - **Rust** — systems tools with explicit ownership and boundaries. Slatron and aipolctl are examples.
 - **PHP** — a practical language for the open web. I used it to connect Laravel to quantum circuits in `laravel-qiskit`.
 - **Swift** — a language I like for native Apple software.

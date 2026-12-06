@@ -17,28 +17,20 @@ EOF
 
 activate_release() {
     set -eu
-    parent="$HOME/public/justinwoodring_site"
-    # Earlier deployments could leave the served tree one directory deeper.
-    if [[ -s "$parent/index.html" && ! -e "$parent/public/index.html" ]]; then
-        live="$parent"
-    elif [[ ! -e "$parent/index.html" && -s "$parent/public/index.html" ]]; then
-        live="$parent/public"
-    else
-        echo "Cannot identify one existing site root under $parent; leaving it untouched." >&2
+    public="$HOME/public"
+    live="$public/justinwoodring_site"
+    if [[ -L "$public" || -L "$live" || ( -e "$live" && ! -d "$live" ) ]]; then
+        echo "Expected a real directory at $live; leaving it untouched." >&2
         exit 1
     fi
-    if [[ -L "$parent" || -L "$live" ]]; then
-        echo "The site root is a symlink; leaving it untouched." >&2
-        exit 1
-    fi
-
-    stage=$(mktemp -d "$HOME/public/.atelier-release.XXXXXX")
+    mkdir -p -- "$public"
+    stage=$(mktemp -d "$public/.atelier-release.XXXXXX")
     next="$stage/site"
     previous="$stage/previous"
     cleanup() {
         status=$?
         if [[ "$status" -ne 0 && -d "$previous" ]]; then
-            if [[ -e "$live" || -L "$live" ]] || ! mv -- "$previous" "$live"; then
+            if [[ -e "$live" || -L "$live" ]] || ! mv -T -- "$previous" "$live"; then
                 echo "Retained the previous release at $previous; restore it to $live." >&2
                 return 1
             fi
@@ -53,9 +45,10 @@ activate_release() {
     test -s "$next/index.wasm"
     test -s "$next/.well-known/security.txt"
     test -s "$next/qubit-simulator/index.html"
-    chmod --reference="$live" "$next"
-    mv -- "$live" "$previous"
-    mv -- "$next" "$live"
+    chmod 755 "$next"
+    # Promote only a complete release; files unique to the old tree are not kept.
+    if [[ -d "$live" ]]; then mv -T -- "$live" "$previous"; fi
+    mv -T -- "$next" "$live"
 }
 
 remote_script="$(declare -f activate_release); activate_release"

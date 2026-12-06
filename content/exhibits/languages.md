@@ -7,7 +7,7 @@ The cabinet holds six favourites, not a ranking. Some are represented by work in
 
 ## C++ — Drawing the house
 
-The house and camp are drawn by Dessendre, a C++26 engine compiled to WebAssembly. The geometry and lighting code run in the browser rather than on a server. The C++26 notebook in the camp looks at which language features actually make the code clearer.
+The house and camp are drawn by Dessendre, a C++26 engine compiled to WebAssembly. The geometry and lighting code run in the browser rather than on a server. The C++26 notes in the writing archive look at which language features actually make the code clearer.
 
 ## Rust — Playback at the edge
 

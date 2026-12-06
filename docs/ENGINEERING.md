@@ -83,6 +83,7 @@ Main pushes publish automatically once the secret exists. To publish without ano
 and ordinary manual runs only build a preview and do not need the secret.
 
 The publisher uploads the checked artifact, including `.well-known/`, to a staging directory beside
-the existing site. It only switches the served directory after unpacking succeeds, then checks the
-public pages against the artifact and checks the WASM MIME type. Keep HTTPS and directory indexes
+`~/public/justinwoodring_site`. After unpacking succeeds, it replaces that entire directory, removing
+stale files from older releases. It can also publish to an empty or missing site directory. It then
+checks public pages against the artifact and checks the WASM MIME type. Keep HTTPS and directory indexes
 enabled, revalidate HTML and the route manifest, and preserve the `v` query in the asset cache key.

@@ -46,7 +46,7 @@ void buildCampStudy(MeshBuilder& mb){
     fieldTable(mb, bench, 2.92f, .87f, .91f);
     struct Book { const char* id; int cover; float yaw; };
     constexpr Book books[] = {
-        {"camp-cpp26", M_TINT_1, -4}, {"camp-rendering", M_TINT_0, 4}, {"camp-agents", M_TINT_2, -2},
+        {"camp-first-visit", M_TINT_1, -4}, {"camp-rendering", M_TINT_0, 4}, {"camp-agents", M_TINT_2, -2},
         {"camp-architecture", M_TINT_3, 3}, {"camp-teaching", M_TINT_4, -3}, {"camp-dissertation", M_TINT_5, 2},
     };
     Room room;
