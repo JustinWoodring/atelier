@@ -29,13 +29,15 @@ class Routes:
     exhibit_query: str
     author: str
     exhibits: dict[str, str]
+    staged_routes: tuple[str, ...]  # pages the release stages from other sources after this build
 
     def locate(self, entry_id):
         return f"{self.world_path}?{urlencode({self.exhibit_query: entry_id})}"
 
 
 def routes_from_source():
-    routes = Routes(**tomllib.loads((CONTENT / "publishing.toml").read_text(encoding="utf-8")))
+    source = tomllib.loads((CONTENT / "publishing.toml").read_text(encoding="utf-8"))
+    routes = Routes(**{**source, "staged_routes": tuple(source["staged_routes"])})
     origin = urlsplit(routes.base_url)
     if origin.scheme != "https" or not origin.hostname or routes.base_url != f"https://{origin.netloc}":
         raise ValueError("publishing.toml: base_url must be a bare HTTPS origin")
@@ -47,6 +49,8 @@ def routes_from_source():
         raise ValueError("publishing.toml: expected a root-level JSON manifest")
     if not re.fullmatch(r"[a-z][a-z0-9_-]*", routes.exhibit_query):
         raise ValueError("publishing.toml: invalid exhibit query key")
+    if not all(re.fullmatch(r"/[a-z0-9-]+/", path) for path in routes.staged_routes):
+        raise ValueError("publishing.toml: expected single-segment staged directories")
     return routes
 
 

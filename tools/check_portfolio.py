@@ -57,6 +57,8 @@ def validate_links(routes, files, world_published):
             if dest not in files:
                 if dest == routes.world_path and world_published:
                     continue  # the publisher validates text before the shell is assembled
+                if dest in routes.staged_routes:
+                    continue  # the release stages these pages after this build
                 raise ValueError(f'{path}: missing local destination {href!r}')
             if fragment and dest in pages and fragment not in pages[dest].ids:
                 raise ValueError(f'{path}: missing anchor {href!r}')

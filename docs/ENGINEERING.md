@@ -67,7 +67,7 @@ Run `./lint.sh --plan` after moving scenery; the plans in `.build/lint/` show wh
 
 ## Package and publish
 
-`./build.sh` merges the versioned Dessendre bundle and the text build into `.build/site/`, then checks local links, entry routes, and assets. The camp can start without the interior model pack; the house starts loading when the visitor enters. The voice model is a separate download on supported browsers, and the text pages don’t request either pack.
+`./build.sh` merges the versioned Dessendre bundle and the text build into `.build/site/`, then checks local links, entry routes, and assets. A link to a page the release stages later, such as `/qubit-simulator/`, passes only when that page is listed as `staged_routes` in [`content/publishing.toml`](../content/publishing.toml). The camp can start without the interior model pack; the house starts loading when the visitor enters. The voice model is a separate download on supported browsers, and the text pages don’t request either pack.
 
 The [Atelier workflow](../.github/workflows/portfolio.yml) checks the text routes, runs C++ formatting
 and static analysis, checks catalog ordering, and builds against Dessendre `main` (or the optional

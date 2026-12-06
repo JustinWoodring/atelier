@@ -10,7 +10,7 @@ This is what's actually on the desk. The page exists because I'd rather you judg
 ## Daily driver
 
 - **Coding agent:** **pi**. The primary way I get software built these days.
-- **Editor:** **Neovim** for almost everything. **Zed** when I want a real GUI. **nano** for the inevitable moment a terminal's `TERM` is broken.
+- **Editor:** **Helix** for almost everything. **Zed** when I want a real GUI. **nano** for the inevitable moment a terminal's `TERM` is broken.
 - **Terminal:** **Kitty**, on every machine that runs it.
 - **Shell:** **Bash** with **Starship** as the prompt. Not pretty for pretty's sake; pretty for legibility's sake.
 - **OS:** **macOS** on a MacBook Pro for daily work. **Windows PC dualbooting Arch Linux** when I want the literal metal and POSIX semantics for the things macOS gets in the way of.
@@ -28,7 +28,7 @@ This is what's actually on the desk. The page exists because I'd rather you judg
 
 - **Slatron** — distributed TV scheduling and signage. An active project I return to periodically.
 - **Lorefire** — local-first transcription + LLM pipeline. Encrypted. Sovereign. Mine.
-- **Qubit Simulator** — three.js Bloch-sphere visualizer for teaching.
+- **[Qubit Simulator](https://justinwoodring.com/qubit-simulator/)** — three.js Bloch-sphere visualizer for teaching.
 - **aipolctl** — Rust capability policies for AI agents.
 
 ## Contributions and archive
@@ -39,7 +39,7 @@ I contributed to [MineClone](https://content.luanti.org/packages/Wuzzy/mineclone
 
 ## Influence
 
-I value pragmatism and tacit knowledge, along with Asimov, Judo, and Iaido.
+I value crafting reliable and pragmatic systems with documentation for those who come after.
 
 ## What I've stopped using
 

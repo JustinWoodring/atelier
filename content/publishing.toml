@@ -6,6 +6,9 @@ manifest_path = "/atelier-content.json"
 exhibit_query = "exhibit"
 author = "Justin Woodring"
 
+# Pages the release stages from other sources after the text build; links to them are local.
+staged_routes = ["/qubit-simulator/"]
+
 # Keys are journal IDs used by the rooms and the deep-link query, not URL slugs.
 [exhibits]
 "blog/introducing_slatron" = "slatron"
