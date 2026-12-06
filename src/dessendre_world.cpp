@@ -174,10 +174,20 @@ bool initialise_house(const char* asset_root) {
 
     const DocumentImages images = load_document_images(asset_root);
     world.exhibits.clear();
-    world.exhibits.reserve(g_content.honours.size());
+    world.exhibits.reserve(g_content.honours.size() + 1);
     for (const Honour& honour : g_content.honours) {
         world.exhibits.push_back(make_exhibit(honour, images));
     }
+    world.exhibits.push_back(Exhibit{
+        .id = "dahlia-portrait",
+        .title = "Dahlia Alkadi",
+        .subtitle = "Biology educator",
+        .image = "/assets/art/dahlia-portrait.jpg",
+        .caption = "Dahlia Alkadi in her graduation regalia.",
+        .md = "Dahlia is a biology educator and Justin Woodring’s wife.",
+        .lineKey = "dahlia_portrait",
+        .links = {{"Dahlia Alkadi on LinkedIn", "https://www.linkedin.com/in/dahlia-alkadi/"}},
+    });
 
     std::string parse_error;
     if (!personaParse(g_content.curatorPrompt, world.persona, &parse_error)) {

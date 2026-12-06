@@ -1,6 +1,8 @@
 // atelier/rooms.cpp — the four rooms: the Foyer, the Salon d'honneur, the Atelier and the Library.
 #include "builders.h"
 #include "curator_ledger.h"
+#include <algorithm>
+#include <string_view>
 
 // Only the outside face and exposed reveals are stone. Closed boxes here would add hidden
 // end caps at the corners and compete with the floor and ceiling slabs on the facade plane.
@@ -67,7 +69,7 @@ static void fireplace(MeshBuilder& mb){
     mb.box({bx1, 1.45f, 0.1f}, {bx1 + 0.35f, 1.53f, 2.9f}, M_WALNUT_DARK);
     mb.box({bx1 + 0.33f, 1.445f, 0.101f}, {bx1 + 0.36f, 1.535f, 2.899f}, M_BRASS);   // the brass edge stands half a millimetre proud: flush, it shimmered; a millimetre short of the shelf's ends
     for (float z : {0.3f, 2.5f}) mb.box({bx1, 1.2f, z}, {bx1 + 0.2f, 1.45f, z + 0.2f}, M_WALNUT_DARK);
-    frameOn(mb, 0, bx1, 1.f, 1.5f, 3.03f, 1.4f, 2.26f, 0.04f, P_FRAME, NP(P_FRAME), M_BRASS);   // trumeau around the portrait and its plate
+    frameOn(mb, 0, bx1, 1.f, 1.5f, 3.03f, 2.04f, 2.26f, 0.04f, P_FRAME, NP(P_FRAME), M_BRASS);
     // logs on andirons, a bed of coals
     for (float z : {1.15f, 1.85f}) mb.lathe({bx1 - 0.08f, 0.33f, z}, ANDIRON, NP(ANDIRON), 12, M_BRASS);
     for (int k = 0; k < 4; k++){ float zz = 1.25f + 0.16f*k; rod(mb, {bx0 + 0.12f, 0.36f + 0.04f*(k % 2), zz - 0.1f}, {bx1 - 0.12f, 0.38f + 0.04f*(k % 2), zz + 0.1f}, 0.06f, M_WALNUT_DARK, 10); }
@@ -77,10 +79,27 @@ static void fireplace(MeshBuilder& mb){
     mb.lathe({bx1 + 0.25f, 0.f, 0.15f}, POT, NP(POT), 14, M_IRON);
     for (int k = 0; k < 5; k++) rod(mb, {bx1 + 0.1f, 0.2f, 0.02f + 0.06f*k}, {bx1 + 0.4f, 0.42f, 0.1f + 0.05f*k}, 0.045f, M_WALNUT_DARK, 8);
     r.col(bx0, z0, bx1 + 0.36f, z1);
-    // the portrait over the mantel, with its plate and a picture light
-    hangDocument(mb, 0, bx1, 1.f, 1.5f, 2.6f, 0.74f, 0.74f, M_PORTRAIT, "portrait", AC_CUSTOM, HA_PORTRAIT,
-                 "<b>E</b> &nbsp;·&nbsp; Justin Woodring — the keeper of the house");
-    pictureLight(mb, 0, bx1, 1.f, 1.5f, 3.12f);
+    // Twin frames share the mantel; their interaction bounds leave the gap between them clear.
+    constexpr float justin_center = 1.96f, dahlia_center = 1.04f;
+    const auto mount_portrait = [&](float center, int material, const char* plate, int action,
+                                    int argument, const char* prompt) {
+        if (!matHasTex(material)) return;
+        mountedArt(mb, 0, bx1, 1.f, center, 2.60f, .74f, .74f, material,
+                   .06f, P_GILT, NP(P_GILT), M_BRASS, 1.30f, .022f);
+        plateOn(mb, 0, bx1, 1.f, center, 2.01f, plate, 1.30f);
+        pictureLight(mb, 0, bx1, 1.f, center, 3.14f);
+        r.inter(bx1, 1.92f, center - .43f, bx1 + .12f, 3.04f, center + .43f,
+                action, argument, prompt);
+    };
+    mount_portrait(justin_center, M_PORTRAIT, "portrait", AC_CUSTOM, HA_PORTRAIT,
+                   "<b>E</b> &nbsp;·&nbsp; Justin Woodring — the keeper of the house");
+    const auto& exhibits = theWorld().exhibits;
+    const auto dahlia = std::ranges::find(exhibits, std::string_view{"dahlia-portrait"}, &Exhibit::id);
+    if (dahlia != exhibits.end()) {
+        mount_portrait(dahlia_center, M_DAHLIA_PORTRAIT, "dahlia-portrait", AC_EXAMINE,
+                       static_cast<int>(dahlia - exhibits.begin()),
+                       "<b>E</b> &nbsp;·&nbsp; Dahlia Alkadi — biology educator");
+    }
 }
 
 // Separate, hand-sized octavos laid flat, with the bindings turned towards the aisle.

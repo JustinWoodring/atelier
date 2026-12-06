@@ -108,9 +108,11 @@ The Belgian balance siphon is an original Atelier model. `tools/make_siphon.py` 
 
 Both come from the [MIT-licensed Dessendre project](https://github.com/JustinWoodring/dessendre/blob/main/LICENSE).
 
-## Portrait
+## Foyer portraits
 
 `art/portrait.jpg` is the owner's own photograph, copied unchanged from justinwoodring.com.
+
+`art/dahlia-portrait.jpg` is Dahlia Alkadi’s graduation photograph, supplied by Justin Woodring for display in the Atelier. Personal photograph; not covered by the engine’s MIT license.
 
 ## Salon documents
 

@@ -56,7 +56,7 @@ int atelierMaterialsRegister(const char* assetRoot){
     // ---- glass, plates, documents
     push(matDefSynth("glass",       SynthSet{nullptr, nullptr, nullptr, nullptr, 4, 4, true}, V3{0.85f,0.90f,0.95f}, 0.04f, 0.f, 1.f, PR_UV, MM_GLASS, 0.f, true));
     push(matDefFiles("plate",        "tex/atlas.png", "", "", WHITE, 0.35f, 0.55f, 1.f, PR_UV, MM_SURF));
-    push(matDefFiles("portrait",     "art/portrait.jpg", "", "", WHITE, 0.6f, 0.f, 1.f, PR_UV, MM_SURF, 0.f, false));
+    push(matDefFiles("portrait",     "art/portrait.jpg", "", "", WHITE, .72f, 0.f, 1.f, PR_UV, MM_EMISSIVE, .14f));
     push(matDefFiles("doc_bs",       "docs/bs.jpg", "", "", WHITE, 0.7f, 0.f, 1.f, PR_UV, MM_SURF, 0.f, false));
     push(matDefFiles("doc_ms",       "docs/ms.jpg", "", "", WHITE, 0.7f, 0.f, 1.f, PR_UV, MM_SURF, 0.f, false));
     push(matDefFiles("doc_phd",      "docs/phd.jpg", "", "", WHITE, 0.7f, 0.f, 1.f, PR_UV, MM_SURF, 0.f, false));
@@ -102,6 +102,7 @@ int atelierMaterialsRegister(const char* assetRoot){
     push(matDefFiles("dessendre_mark", "art/dessendre-mark.png", "", "", WHITE, .9f, 0.f, 1.f, PR_UV, MM_EMISSIVE, .46f, false));
     { auto plaque = matDef(M_PLATE); plaque.name = "dessendre_plaque";
       plaque.textureSource = M_PLATE; plaque.mode = MM_EMISSIVE; plaque.emis = .32f; push(plaque); }
+    push(matDefFiles("dahlia_portrait", "art/dahlia-portrait.jpg", "", "", WHITE, .72f, 0.f, 1.f, PR_UV, MM_EMISSIVE, .14f));
 
     for (int m : {M_FLAME, M_GLOW_WARM, M_GLOW_COOL, M_GLOW_ROSE, M_SMOKE, M_EMBER, M_CHROMA, M_LUMINA, M_MOONGLOW, M_SNOW}) matDefMut(m).additive = true;
     matDefMut(M_SMOKE).emis = 0.022f; matDefMut(M_SMOKE).tint = V3{1.f, 0.86f, 0.72f};   // lit from below by the fire it leaves; at 0.045 it read as a cloud bank behind the chimney

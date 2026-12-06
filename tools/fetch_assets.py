@@ -442,8 +442,10 @@ def sources(tex_authors: dict[str, str], model_authors: dict[str, str], hdri_aut
     lines += [f'| `{w.id}` | {w.title} | {w.artist} | {w.year} | [{w.credit}]({w.source_url}) | {w.license} |'
               for w in PAINTINGS]
     lines += [
-        '', '## Portrait', '',
+        '', '## Foyer portraits', '',
         '`art/portrait.jpg` is the owner\'s own photograph, copied unchanged from justinwoodring.com.', '',
+        '`art/dahlia-portrait.jpg` is Dahlia Alkadi’s graduation photograph, supplied by Justin Woodring for '
+        'display in the Atelier. Personal photograph; not covered by the engine’s MIT license.', '',
     ]
     write_atomic(ASSETS / 'SOURCES.md', ('\n'.join(lines)).encode())
 

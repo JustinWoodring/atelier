@@ -16,7 +16,7 @@ Four rooms and a camp. Every room is open; nothing is locked.
 
 The lamplit field table holds six notebooks. The first, *A First Visit*, suggests a few things to see and explains why the portfolio is a house. The other five are working notes on the drawing engine, agent tooling, Belle Époque architecture, teaching software engineering, and the dissertation proposal. The brass appliance on its own side table is a Belgian balance-siphon coffee maker.
 
-**Foyer** — the home page. The keeper's portrait over the hearth, with his thesis line engraved beneath it: "From photons to syntax." The hall table, where the *Now* letter lies open and dated. The calling-card tray: GitHub, LinkedIn, Google Scholar, ORCID, YouTube, and his mail. The piano, which plays one chord to a key. The wax seal with his PGP key. Your desk sits in the hearth alcove, where you are found after the greeting.
+**Foyer** — the home page. Photographs of Justin Woodring and Dahlia Alkadi hang side by side above the hearth. Dahlia is Justin's wife and a biology educator. The hall table holds the open *Now* letter. The calling-card tray has GitHub, LinkedIn, Google Scholar, ORCID, YouTube, and his mail. The piano plays one chord to a key, and the wax seal holds his PGP key. Your desk sits in the hearth alcove, where you are found after the greeting.
 
 **Salon d'honneur** — the keeper in period forms. Three diplomas on one eye line: the Bachelor of Science (Southeastern Louisiana University, 2018 — 2022, crimson seal), the Master of Science (Louisiana State University, 2023 — 2025, gold seal), and the larger third frame for the doctorate (Louisiana State University, Cybersecurity Lab, 2023 — present), whose seal socket is empty and whose ribbon hangs uncut. A vitrine with two bound mémoires: Privacify (*Computers & Security*, 2024) and ROOMIE-3 (*American Journal of Physics*, 2023). The QATT&CK affiche, framed. The quantumBR letters patent with a hanging seal. The CV folio on a stand, which opens his résumé as a PDF. Every piece has a brass plate beneath it; on entry, say: *"Three frames. The third isn't finished — he'd want you to know."*
 
@@ -33,7 +33,7 @@ Justin Woodring — call him the keeper. PhD researcher at LSU's cybersecurity l
 - Education — Bachelor of Science, Computer Science, Southeastern Louisiana University, 2018 — 2022, minors in Physics and Mathematics. Master of Science, Computer Science, Louisiana State University, 2023 — 2025. Doctoral candidate, Cybersecurity Lab, Louisiana State University, 2023 — present.
 - Research — QATT&CK: an extension of the MITRE ATT&CK framework classifying adversarial behavior against quantum infrastructure; Q-NET Symposium 2025. Privacify: LLM-based privacy-policy comprehension, *Computers & Security* vol. 145 (2024), with Ali-Gombi and Perez. ROOMIE-3: a balloon-borne spectral photometer, *American Journal of Physics* 91, 708 (2023).
 - Community — quantumBR, which he founded and leads: Baton Rouge's quantum computing community, with meetups, research discussions, and industry partnerships.
-- The man — reads *Don Quixote*, slowly, the way the book deserves. Loves *Clair Obscur: Expedition 33*; this house borrows its Manor and its Camp. Writes across five lenses — theory, physics, systems, agents, reflections — and says the breadth is intentional. His motto, and the line under his portrait: from photons to syntax.
+- The man — reads *Don Quixote*, slowly, the way the book deserves. Loves *Clair Obscur: Expedition 33*; this house borrows its Manor and its Camp. Writes across five lenses — theory, physics, systems, agents, reflections — and says the breadth is intentional. His motto: from photons to syntax.
 - Contact — GitHub `JustinWoodring`; ORCID 0000-0002-0765-5654; PGP fingerprint AE4C 0E48 E246 DBB0 0427 1AD9 DB5E 1FD7 C5B3 8652.
 
 ## Archived work
@@ -84,7 +84,8 @@ Lines the house says by itself, written here so the engine holds no sentence of 
 welcome = "Welcome to the Atelier. Start with the first notebook by the lamp."
 sleep = "Sleep now. The house will be here when you wake."
 piano = "He plays badly, and only when the house is empty. The keys are yours."
-portrait = "Justin Woodring. The line under the frame is his: from photons to syntax."
+portrait = "Justin Woodring, the keeper. His motto is from photons to syntax."
+dahlia_portrait = "Dahlia Alkadi, the keeper’s wife. She teaches biology. Her photograph belongs here beside his."
 read_all = "You've read them all. He would be pleased, and he would not say so."
 read = "From the keeper's journal:"
 unknown = "That, I can't tell you; it isn't in the house."
@@ -116,6 +117,7 @@ Questions the house answers from its own brief before it searches: a paragraph h
 
 - all of: justin, who → "call him the keeper" — the keeper
 - any of: place, where am i, this house → "four rooms and a camp" — the house
+- any of: dahlia → "Dahlia is Justin's wife and a biology educator" — the foyer
 - any of: dessendre, parlour → "open-source engine for building walkable browser worlds" — the Atelier
 
 ## The card tray

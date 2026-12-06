@@ -101,7 +101,7 @@
   const campPointers = {
     'Where is the work?': 'Walk into the Foyer, then pass through the empty gilt frame. The Slatron drawers are on the workbench by the south window.',
     'Where is the writing?': 'Open the book on the lit reading stand in the Library for the index. Start with A First Visit on the lamplit table if you’d like a few things to look for.',
-    'Where should I start with the keeper?': 'His portrait hangs over the Foyer hearth. His Now letter is on the hall table, and the Salon holds the degrees and papers.',
+    'Where should I start with the keeper?': 'His portrait hangs beside Dahlia Alkadi’s over the Foyer hearth. His Now letter is on the hall table, and the Salon holds the degrees and papers.',
   };
   let consulted = false;
   A.guideContext = {

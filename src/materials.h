@@ -23,6 +23,7 @@ enum AtelierMat : int {
     M_COBBLE_FOLDED, M_SANDSTONE_COLUMN,
     M_DOC_CV,
     M_DESSENDRE_PARLOUR, M_DESSENDRE_MARK, M_DESSENDRE_PLAQUE,
+    M_DAHLIA_PORTRAIT,
     M_COUNT
 };
 inline constexpr int NPAINT = 16;

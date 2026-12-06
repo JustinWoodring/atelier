@@ -170,45 +170,52 @@
    "v1": 0.875
   },
   {
-   "id": "camp-agents",
+   "id": "dahlia-portrait",
    "u0": 0.0,
    "v0": 0.875,
    "u1": 0.25,
    "v1": 0.9375
   },
   {
-   "id": "camp-architecture",
+   "id": "camp-agents",
    "u0": 0.25,
    "v0": 0.875,
    "u1": 0.5,
    "v1": 0.9375
   },
   {
-   "id": "camp-dissertation",
+   "id": "camp-architecture",
    "u0": 0.5,
    "v0": 0.875,
    "u1": 0.75,
    "v1": 0.9375
   },
   {
-   "id": "camp-first-visit",
+   "id": "camp-dissertation",
    "u0": 0.75,
    "v0": 0.875,
    "u1": 1.0,
    "v1": 0.9375
   },
   {
-   "id": "camp-rendering",
+   "id": "camp-first-visit",
    "u0": 0.0,
    "v0": 0.9375,
    "u1": 0.25,
    "v1": 1.0
   },
   {
-   "id": "camp-teaching",
+   "id": "camp-rendering",
    "u0": 0.25,
    "v0": 0.9375,
    "u1": 0.5,
+   "v1": 1.0
+  },
+  {
+   "id": "camp-teaching",
+   "u0": 0.5,
+   "v0": 0.9375,
+   "u1": 0.75,
    "v1": 1.0
   },
   {
