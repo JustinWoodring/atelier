@@ -179,9 +179,17 @@ def manifest(routes, entries, world_published):
     }
 
 
-def page(routes, world_published, entries, path, title, body, description=""):
+def page(routes, world_published, entries, path, title, body, description="", *, published=None, tags=()):
     display_title = title if title == routes.author else f"{title} — {routes.author}"
-    description_tag = f'\n<meta name="description" content="{escape(description)}">' if description else ""
+    canonical = escape(routes.base_url + path)
+    image = escape(routes.base_url + "/assets/atelier-social.jpg")
+    image_alt = "The Atelier’s candlelit foyer, with gilt paintings and a stone arch opening onto the library."
+    description = escape(description or "The keeper is away on expedition, but the lamps are lit. Explore Justin Woodring’s research, projects, and writing in the Atelier.")
+    object_type = "article" if published else "website"
+    article_metadata = ""
+    if published:
+        article_metadata = f'\n<meta property="article:published_time" content="{published.isoformat()}">'
+        article_metadata += "".join(f'\n<meta property="article:tag" content="{escape(tag)}">' for tag in tags)
     nav = [(entries[page_id].path, label) for page_id, label in (
         ("portfolio/work", "Work"), ("portfolio/about", "About"), ("portfolio/resume", "Résumé"),
         ("portfolio/contact", "Contact"),
@@ -198,8 +206,25 @@ def page(routes, world_published, entries, path, title, body, description=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{escape(display_title)}</title>{description_tag}
-<link rel="canonical" href="{escape(routes.base_url + path)}">
+<title>{escape(display_title)}</title>
+<meta name="description" content="{description}">
+<link rel="canonical" href="{canonical}">
+<meta property="og:type" content="{object_type}">
+<meta property="og:site_name" content="The Atelier">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="{canonical}">
+<meta property="og:title" content="{escape(display_title)}">
+<meta property="og:description" content="{description}">
+<meta property="og:image" content="{image}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{image_alt}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{escape(display_title)}">
+<meta name="twitter:description" content="{description}">
+<meta name="twitter:image" content="{image}">
+<meta name="twitter:image:alt" content="{image_alt}">{article_metadata}
 <link rel="alternate" type="application/atom+xml" title="Writing and research" href="/atom.xml">
 <link rel="stylesheet" href="{escape(routes.portfolio_path)}reading.css">
 </head>
@@ -372,7 +397,8 @@ def build_files(routes, entries, world_published):
         exhibit_url = catalog["entries"][entry.id].get("exhibit_url")
         if exhibit_url:
             body += f'<aside class="exhibit"><a data-atelier-exhibit="{escape(entry.id)}" href="{escape(exhibit_url)}">Find it in the Atelier</a></aside>\n'
-        put(entry.path, page(routes, world_published, entries, entry.path, entry.title, body, entry.description))
+        put(entry.path, page(routes, world_published, entries, entry.path, entry.title, body, entry.description,
+                             published=entry.date, tags=entry.tags))
     for path, (title, body) in index_pages.items():
         put(path, page(routes, world_published, entries, path, title, body))
     put(routes.manifest_path, json.dumps(catalog, indent=2, ensure_ascii=False) + "\n")
