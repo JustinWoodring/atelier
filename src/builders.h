@@ -9,6 +9,9 @@
 
 // ---------------- the plan, in metres ----------------
 inline constexpr float FX0 = -4.f, FX1 = 4.f, FZ0 = -3.f, FZ1 = 3.f, FH = 4.4f;             // foyer
+inline constexpr float FOYER_HEARTH_FACE = -3.55f;
+inline constexpr float FOYER_HEARTH_SCONCE_HEIGHT = 2.43f;
+inline constexpr float FOYER_HEARTH_SCONCE_Z[] = {0.39f, 2.61f};
 inline constexpr float SX0 = -10.25f, SX1 = -4.25f, SZ0 = -2.5f, SZ1 = 2.5f, SH = 3.6f;    // salon d'honneur
 inline constexpr float AX0 = 4.25f, AX1 = 10.25f, AZ0 = -2.5f, AZ1 = 2.5f, AH = 3.8f;      // atelier
 inline constexpr float LX0 = -2.5f, LX1 = 2.5f, LZ0 = -8.f, LZ1 = -3.25f, LH = 3.2f;       // library

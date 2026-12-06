@@ -1078,8 +1078,10 @@ void build_static(MeshBuilder& mb){
     light({g_orreryC.x, g_orreryC.y - 0.15f, g_orreryC.z}, V3{0.45f, 0.72f, 1.f}, 1.7f, 1.1f, false, true, -1, "orrery"); // 4
     g_house.candleLight = light({-3.35f, 1.15f, -2.75f}, CANDLE, 2.2f, 0.f, true, true, -1, "candle"); // 5: lit by the visitor
     for (float dx : {-0.088f, 0.f, 0.088f}) g_house.candles.push_back({V3{-3.35f + dx, 0.94f, -2.75f}, false, g_house.candleLight});   // the three wicks of the small stand, each with its flame
-    light({-3.5f, 2.95f, 0.6f}, WARM, 3.0f, 2.8f, true, false, -1, "sconce foyer breast n");        // 6
-    light({-3.5f, 2.95f, 2.4f}, WARM, 3.0f, 2.8f, true, false, -1, "sconce foyer breast s");        // 7
+    for (float z : FOYER_HEARTH_SCONCE_Z){
+        light({FOYER_HEARTH_FACE + .20f, FOYER_HEARTH_SCONCE_HEIGHT + .24f, z},
+              CANDLE, 2.6f, 1.55f, true, false, -1, "foyer hearth sconce");
+    }
     light({3.95f, 2.95f, -1.75f}, WARM, 3.0f, 2.8f, true, false, -1, "sconce foyer east n");        // 8
     light({3.95f, 2.95f, 1.75f}, WARM, 3.0f, 2.8f, true, false, -1, "sconce foyer east s");         // 9
     light({-2.85f, 1.05f, -2.75f}, CANDLE, 2.0f, 0.9f, true, false, -1, "hall table candle");        // 10

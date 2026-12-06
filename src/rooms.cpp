@@ -55,7 +55,7 @@ static void frontDoor(MeshBuilder& mb){
 
 static void fireplace(MeshBuilder& mb){
     Room r;
-    float bx0 = FX0, bx1 = -3.55f, z0 = 0.25f, z1 = 2.75f;
+    float bx0 = FX0, bx1 = FOYER_HEARTH_FACE, z0 = 0.25f, z1 = 2.75f;
     mb.box({bx0, 0.f, z0}, {bx1, 0.3f, z1}, M_MARBLE_B);
     mb.box({bx0, 0.f, z0}, {bx1, FH, 0.95f}, M_MARBLE_B);
     mb.box({bx0, 0.f, 2.05f}, {bx1, FH, z1}, M_MARBLE_B);
@@ -69,7 +69,6 @@ static void fireplace(MeshBuilder& mb){
     mb.box({bx1, 1.45f, 0.1f}, {bx1 + 0.35f, 1.53f, 2.9f}, M_WALNUT_DARK);
     mb.box({bx1 + 0.33f, 1.445f, 0.101f}, {bx1 + 0.36f, 1.535f, 2.899f}, M_BRASS);   // the brass edge stands half a millimetre proud: flush, it shimmered; a millimetre short of the shelf's ends
     for (float z : {0.3f, 2.5f}) mb.box({bx1, 1.2f, z}, {bx1 + 0.2f, 1.45f, z + 0.2f}, M_WALNUT_DARK);
-    frameOn(mb, 0, bx1, 1.f, 1.5f, 3.03f, 2.04f, 2.26f, 0.04f, P_FRAME, NP(P_FRAME), M_BRASS);
     // logs on andirons, a bed of coals
     for (float z : {1.15f, 1.85f}) mb.lathe({bx1 - 0.08f, 0.33f, z}, ANDIRON, NP(ANDIRON), 12, M_BRASS);
     for (int k = 0; k < 4; k++){ float zz = 1.25f + 0.16f*k; rod(mb, {bx0 + 0.12f, 0.36f + 0.04f*(k % 2), zz - 0.1f}, {bx1 - 0.12f, 0.38f + 0.04f*(k % 2), zz + 0.1f}, 0.06f, M_WALNUT_DARK, 10); }
@@ -79,16 +78,19 @@ static void fireplace(MeshBuilder& mb){
     mb.lathe({bx1 + 0.25f, 0.f, 0.15f}, POT, NP(POT), 14, M_IRON);
     for (int k = 0; k < 5; k++) rod(mb, {bx1 + 0.1f, 0.2f, 0.02f + 0.06f*k}, {bx1 + 0.4f, 0.42f, 0.1f + 0.05f*k}, 0.045f, M_WALNUT_DARK, 8);
     r.col(bx0, z0, bx1 + 0.36f, z1);
-    // Twin frames share the mantel; their interaction bounds leave the gap between them clear.
-    constexpr float justin_center = 1.96f, dahlia_center = 1.04f;
+    // Keep the walnut panel low and let the flanking candles light both photographs.
+    const float panel_face = bx1 + .026f;
+    mb.box({bx1 + .002f, 1.80f, .48f}, {panel_face, 3.17f, 2.52f}, M_WALNUT_DARK);
+    frameOn(mb, 0, panel_face, 1.f, 1.5f, 2.485f, 1.94f, 1.27f, .042f,
+            P_FRAME, NP(P_FRAME), M_WALNUT, .65f);
+    constexpr float justin_center = 1.95f, dahlia_center = 1.05f;
     const auto mount_portrait = [&](float center, int material, const char* plate, int action,
                                     int argument, const char* prompt) {
         if (!matHasTex(material)) return;
-        mountedArt(mb, 0, bx1, 1.f, center, 2.60f, .74f, .74f, material,
-                   .06f, P_GILT, NP(P_GILT), M_BRASS, 1.30f, .022f);
-        plateOn(mb, 0, bx1, 1.f, center, 2.01f, plate, 1.30f);
-        pictureLight(mb, 0, bx1, 1.f, center, 3.14f);
-        r.inter(bx1, 1.92f, center - .43f, bx1 + .12f, 3.04f, center + .43f,
+        mountedArt(mb, 0, panel_face, 1.f, center, 2.52f, .74f, .74f, material,
+                   .041f, P_BEAD, NP(P_BEAD), M_BRASS, .65f, .013f);
+        plateOn(mb, 0, panel_face, 1.f, center, 2.00f, plate, 1.30f);
+        r.inter(bx1, 1.91f, center - .42f, panel_face + .08f, 2.94f, center + .42f,
                 action, argument, prompt);
     };
     mount_portrait(justin_center, M_PORTRAIT, "portrait", AC_CUSTOM, HA_PORTRAIT,
@@ -249,8 +251,8 @@ void buildFoyer(MeshBuilder& mb){
     // ---- sconces
     g_sconces.push_back(sconce(mb, 0, FX1, -1.f, -1.75f, 2.75f));
     g_sconces.push_back(sconce(mb, 0, FX1, -1.f, 1.75f, 2.75f));
-    g_sconces.push_back(sconce(mb, 0, -3.55f, 1.f, 0.6f, 2.75f));
-    g_sconces.push_back(sconce(mb, 0, -3.55f, 1.f, 2.4f, 2.75f));
+    for (float z : FOYER_HEARTH_SCONCE_Z)
+        g_sconces.push_back(sconce(mb, 0, FOYER_HEARTH_FACE, 1.f, z, FOYER_HEARTH_SCONCE_HEIGHT));
     // ---- paintings
     hangPainting(mb, 1, FZ0, 1.f, -2.65f, 2.55f, 0.62f, paintingMat("sargent_madame"), 0.06f);
     hangPainting(mb, 1, FZ0, 1.f, 2.6f, 2.55f, 1.1f, paintingMat("rembrandt_aristotle"), 0.08f);
