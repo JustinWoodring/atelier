@@ -98,18 +98,13 @@
   }
   window.AtelierExpedition = { discoveries, projectLinks };
 
-  const campPointers = {
-    'Where is the work?': 'Walk into the Foyer, then pass through the empty gilt frame. The Slatron drawers are on the workbench by the south window.',
-    'Where is the writing?': 'Open the book on the lit reading stand in the Library for the index. Start with A First Visit on the lamplit table if you’d like a few things to look for.',
-    'Where should I start with the keeper?': 'His portrait hangs beside Dahlia Alkadi’s over the Foyer hearth. His Now letter is on the hall table, and the Salon holds the degrees and papers.',
-  };
   let consulted = false;
   A.guideContext = {
     open(){
       const first = !consulted;
       consulted = true;
       const camp = document.getElementById('zone')?.textContent === 'THE CAMP';
-      const context = camp ? { suggestions: Object.keys(campPointers) } : {};
+      const context = {};
       if (recent){
         const { id, stage } = recent;
         recent = null;
@@ -125,6 +120,5 @@
       }
       return context;
     },
-    answer(text){ return Object.hasOwn(campPointers, text) ? campPointers[text] : null; },
   };
 })();
