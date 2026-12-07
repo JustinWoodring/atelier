@@ -11,6 +11,25 @@ loading:
     - content/journals/*.png
     - content/journals/*.pdf
     - content/journals/*.webp
+  deferred:
+    # everything indoors: paintings, the Salon's documents, and the rooms' surfaces. The camp's own
+    # ground, grass, rock, leaves, bark (walnut_dark), planks, sandstone and cobble stay in the boot
+    # pack — a deferred material draws only once the house pack lands, and the landing card shows the camp.
+    - assets/art/*
+    - assets/docs/*
+    - assets/tex/atlas.png
+    - assets/tex/bookcloth*
+    - assets/tex/jacquard*
+    - assets/tex/leather_red*
+    - assets/tex/marble_dark*
+    - assets/tex/marble_white*
+    - assets/tex/parquet*
+    - assets/tex/slate_floor*
+    - assets/tex/velvet*
+    - assets/tex/walnut_arm.jpg
+    - assets/tex/walnut_diff.jpg
+    - assets/tex/walnut_nor_gl.jpg
+    - assets/tex/wood_floor*
 navigation:
   notebook: rune-journal
   # Arrivals: [zone key, x, z, yaw, pitch]; native runtime checks collision and zone membership.
