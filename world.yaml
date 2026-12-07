@@ -14,9 +14,12 @@ loading:
   deferred:
     # everything indoors: paintings, the Salon's documents, and the rooms' surfaces. The camp's own
     # ground, grass, rock, leaves, bark (walnut_dark), planks, sandstone and cobble stay in the boot
-    # pack — a deferred material draws only once the house pack lands, and the landing card shows the camp.
-    - assets/art/*
-    - assets/docs/*
+    # pack — a deferred material draws only once the house pack lands, and the landing card shows the
+    # camp. The two manifest.json files stay in the boot pack: the world reads them at startup.
+    - assets/art/*.jpg
+    - assets/art/*.png
+    - assets/docs/*.jpg
+    - assets/docs/*.png
     - assets/tex/atlas.png
     - assets/tex/bookcloth*
     - assets/tex/jacquard*
