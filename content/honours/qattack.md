@@ -11,4 +11,6 @@ venue = "Q-NET Symposium 2025"
 link = "/research/qattack-poster/QATTACK_Poster.pdf"
 +++
 
-The affiche. QATT&CK is an extension of the MITRE ATT&CK framework that classifies adversarial behavior against quantum infrastructure: a taxonomy for quantum cybersecurity. Presented at the Q-NET Symposium in 2025, as a poster. The frame holds the first page; the link opens the whole thing.
+QATT&CK extends MITRE ATT&CK to classify threats to quantum computing infrastructure. The poster was presented at the 2025 Q-NET Symposium.
+
+[Explore the interactive QATT&CK matrix](https://justinwoodring.github.io/qattack/) or [browse the taxonomy and algorithm on GitHub](https://github.com/JustinWoodring/qattack).

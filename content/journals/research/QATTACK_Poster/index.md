@@ -15,3 +15,5 @@ Presented at Q-NET SYMPOSIUM 2025.
 ## Links
 - [QATT&CK Poster (PDF)](./QATTACK_Poster.pdf)
 - [Related master's thesis (LSU Scholarly Repository)](https://repository.lsu.edu/gradschool_theses/6279)
+- [Interactive QATT&CK matrix](https://justinwoodring.github.io/qattack/)
+- [Taxonomy and classification algorithm (GitHub)](https://github.com/JustinWoodring/qattack)
