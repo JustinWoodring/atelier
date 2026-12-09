@@ -1,7 +1,7 @@
 id: atelier
 loading:
   entry: false  # Render the camp behind the landing card before the visit starts.
-  campModels: [belgian_balance_siphon, dead_tree_trunk_02, vintage_oil_lamp, wine_barrel_01, wooden_lantern_01]
+  bootModels: [belgian_balance_siphon, dead_tree_trunk_02, vintage_oil_lamp, wine_barrel_01, wooden_lantern_01]
   direct:
     # assets/docs images are also native frame textures; keep those in the boot pack.
     - assets/runework/*

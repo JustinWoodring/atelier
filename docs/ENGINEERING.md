@@ -59,7 +59,7 @@ For another exhibit, keep the article readable on its own. Give the room a clear
   python3 tools/pack_assets.py --model NAME
   ```
 
-  Register the model in [`src/world.h`](../src/world.h), place it with `Room::inst`, and add it to `loading.campModels` only if it’s needed at camp entry. Commit the packed model and record external sources in [the asset credits](../assets/SOURCES.md).
+  Register the model in [`src/world.h`](../src/world.h), place it with `Room::inst`, and add it to `loading.bootModels` only if it’s needed at initial entry. Commit the packed model and record external sources in [the asset credits](../assets/SOURCES.md).
 - **Curator:** edit skin and actions in [`authoring/curator.blend`](../authoring/curator.blend) (Blender 5.2). Keep the existing named bind joints and match the endpoints of looping actions. `blender -b authoring/curator.blend --python-exit-code 1 --python tools/export_curator.py` re-exports the checked-in skinned glTF and the runtime mesh and clips. Normal builds don’t need Blender. [`content/curator.md`](../content/curator.md) supplies the Curator’s lines, said verbatim, and the facts the engine retrieves by keyword for the text-based clerk and the browser-local model, which receives at most three records. A rule under `## From the brief` puts the paragraph holding its needle first, so map the questions visitors are offered to their paragraph there. Keep one topic per paragraph and leave out anything the Curator need not say; the model is shown that paragraph’s opening sentences and, for any other record, only the sentence that best matches the visitor’s words, so name the subject in the sentence that should answer. The character notes and rules of speech are kept in [`CURATOR.md`](CURATOR.md), where they are not indexed.
 - **Documents:** edit [`content/honours/`](../content/honours/), then run `python3 tools/make_documents.py` to regenerate the Salon’s printed exhibits and label atlas. `build.sh` prepares these when their sources change. The Rune Journal’s worker is built separately and requested only when code is run.
 
@@ -67,7 +67,7 @@ Run `./lint.sh --plan` after moving scenery; the plans in `.build/lint/` show wh
 
 ## Package and publish
 
-`./build.sh` merges the versioned Dessendre bundle and the text build into `.build/site/`, then checks local links, entry routes, and assets. A link to a page the release stages later, such as `/qubit-simulator/`, passes only when that page is listed as `staged_routes` in [`content/publishing.toml`](../content/publishing.toml). The camp can start without the interior model pack; the house starts loading when the visitor enters. The voice model is a separate download on supported browsers, and the text pages don’t request either pack.
+`./build.sh` merges the versioned Dessendre bundle and the text build into `.build/site/`, then checks local links, entry routes, and assets. A link to a page the release stages later, such as `/qubit-simulator/`, passes only when that page is listed as `staged_routes` in [`content/publishing.toml`](../content/publishing.toml). The camp can start without the deferred model pack; the rest of the world starts loading when the visitor enters. The voice model is a separate download on supported browsers, and the text pages don’t request either pack.
 
 The [Atelier workflow](../.github/workflows/portfolio.yml) checks the text routes, runs C++ formatting
 and static analysis, checks catalog ordering, and builds against Dessendre `main` (or the optional
